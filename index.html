@@ -4,9 +4,103 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wasim Hezam</title>
+  <meta name="description" content="Personal website of Wasim Hezam.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hi, I'm Wasim</h1>
-  <p>My personal website is under construction.</p>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="Back to top">WH</a>
+      <nav aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero container">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Wasim Hezam</h1>
+      <!-- EDIT: one sentence about what you do / are learning -->
+      <p class="tagline">
+        A short tagline goes here — for example, what you study, build, or are
+        currently learning.
+      </p>
+      <div class="actions">
+        <a class="button primary" href="#projects">View my work</a>
+        <a class="button" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="container section">
+      <h2>About</h2>
+      <!-- EDIT: 2–3 sentences about yourself -->
+      <p>
+        Write a short paragraph about yourself here. Where are you from, what are
+        you studying or working on, and what excites you?
+      </p>
+      <!-- EDIT: replace with your real skills -->
+      <ul class="chips" aria-label="Skills">
+        <li>Skill one</li>
+        <li>Skill two</li>
+        <li>Skill three</li>
+      </ul>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="container section">
+      <h2>Projects</h2>
+      <div class="grid">
+
+        <!-- EDIT: duplicate this card for each project -->
+        <article class="card">
+          <h3>Project one</h3>
+          <p>One sentence about what it does and what you learned building it.</p>
+          <a href="#" aria-label="View Project one">View project →</a>
+        </article>
+
+        <article class="card">
+          <h3>Project two</h3>
+          <p>One sentence about what it does and what you learned building it.</p>
+          <a href="#" aria-label="View Project two">View project →</a>
+        </article>
+
+        <article class="card">
+          <h3>Project three</h3>
+          <p>One sentence about what it does and what you learned building it.</p>
+          <a href="#" aria-label="View Project three">View project →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="container section">
+      <h2>Contact</h2>
+      <p>Have a question or want to work together? Reach out.</p>
+      <ul class="contact-links">
+        <!-- EDIT: your email address -->
+        <li><a href="mailto:wasimhezam@gmail.com">wasimhezam@gmail.com</a></li>
+        <li><a href="https://github.com/wasimhezam">GitHub</a></li>
+        <!-- EDIT: your LinkedIn URL (or delete this line) -->
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Wasim Hezam</p>
+    </div>
+  </footer>
+
 </body>
 </html>
