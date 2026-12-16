@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wasim Hezam — Academic Portfolio</title>
-  <meta name="description" content="Academic portfolio of Wasim Hezam: research, publications, projects, teaching, and CV.">
+  <title>Wasim Hezam — Computer Science Researcher</title>
+  <meta name="description" content="Academic portfolio of Wasim Hezam — Computer Science researcher at Taiz University working on explainable AI, biomedical signal processing, and lightweight healthcare diagnostics.">
   <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
@@ -31,25 +31,23 @@
       <div class="hero-text">
         <p class="eyebrow">Academic portfolio</p>
         <h1>Wasim Hezam</h1>
-        <!-- EDIT: your current role and affiliation -->
-        <p class="role">Researcher in [Your Field]</p>
-        <p class="affiliation">[Department], [University]</p>
-        <!-- EDIT: one sentence on your research -->
+        <p class="role">Computer Science Researcher · Machine Learning &amp; Healthcare Informatics</p>
+        <p class="affiliation">Department of Computer Science, Taiz University · Ta'izz, Yemen</p>
         <p class="tagline">
-          I study [your research area]. One sentence about the problem you work
-          on and why it matters.
+          I build interpretable, lightweight machine-learning tools for healthcare —
+          so reliable diagnostics can reach low-resource settings.
         </p>
         <div class="actions">
           <a class="button primary" href="cv.pdf">Download CV</a>
           <a class="button" href="#contact">Contact</a>
         </div>
-        <!-- EDIT: replace # with your profile URLs -->
         <ul class="quick-links" aria-label="Profiles">
           <li><a href="https://github.com/wasimhezam">GitHub</a></li>
-          <li><a href="#">LinkedIn</a></li>
+          <li><a href="https://linkedin.com/in/wasimhezam">LinkedIn</a></li>
+          <li><a href="mailto:wasimhezam@gmail.com">Email</a></li>
         </ul>
       </div>
-      <!-- EDIT: replace this initials block with a photo:
+      <!-- Replace this initials block with a photo if desired:
            <img class="avatar" src="photo.jpg" alt="Portrait of Wasim Hezam"> -->
       <div class="avatar" aria-hidden="true">WH</div>
     </section>
@@ -58,20 +56,28 @@
     <section id="about" class="container section">
       <h2>About</h2>
       <p>
-        I am a [position] at [University or Institute]. My work focuses on
-        [research area], particularly [specific topic]. I am interested in
-        [the broader question that motivates your work].
+        I am a Computer Science researcher and Assistant Lecturer at the Department
+        of Computer Science, Taiz University, Yemen. My work focuses on explainable
+        artificial intelligence, biomedical signal processing, and lightweight
+        machine-learning models that bring reliable diagnostic tools to
+        low-resource settings.
       </p>
       <p>
-        Before that, I studied [field] at [University] and worked on
-        [project or topic]. I care about [reproducibility, open science,
-        teaching, etc.], and I enjoy [what you enjoy doing].
+        I graduated with High Honors from Taiz University (rank 11 of 48,
+        cumulative score 84.19%). My thesis, advised by Dr. Abdulrakeeb
+        Al-Ssulami, developed an interpretable voice-based Parkinson's disease
+        screening pipeline — reaching over 97.2% test accuracy while running in
+        under 10 milliseconds on mobile-class hardware. Alongside research, I
+        teach and coordinate laboratories for 150+ students and have worked on
+        humanitarian data, climate research, and information security.
       </p>
-      <!-- EDIT: your research keywords -->
-      <ul class="chips" aria-label="Research keywords">
-        <li>Research area</li>
-        <li>Method or tool</li>
-        <li>Application domain</li>
+      <ul class="chips" aria-label="Research interests">
+        <li>Explainable AI (SHAP, LIME)</li>
+        <li>Biomedical Signal Processing</li>
+        <li>Acoustic Biomarkers</li>
+        <li>Model Compression &amp; Edge Deployment</li>
+        <li>Privacy-Preserving Health Informatics</li>
+        <li>Lightweight Neural Architectures</li>
       </ul>
     </section>
 
@@ -79,25 +85,39 @@
     <section id="research" class="container section">
       <h2>Research</h2>
       <p class="section-intro">
-        My research sits at the intersection of [area one] and [area two].
-        Below are the questions I am currently working on.
+        My research combines explainable machine learning with biomedical signal
+        processing to make accurate, low-cost diagnostics deployable in
+        resource-limited settings.
       </p>
       <div class="grid">
-        <!-- EDIT: one card per research direction -->
         <article class="card">
           <p class="card-kicker">Area 01</p>
-          <h3>Research area one</h3>
-          <p>Describe the problem, your approach, and why it matters — two or three sentences.</p>
+          <h3>Explainable AI for Clinical Trust</h3>
+          <p>
+            High-performing models often operate as black boxes. I use SHAP and
+            LIME to map voice-based predictions to physiologically meaningful
+            acoustic features, so clinicians can verify the reasoning behind a
+            result.
+          </p>
         </article>
         <article class="card">
           <p class="card-kicker">Area 02</p>
-          <h3>Research area two</h3>
-          <p>Describe the problem, your approach, and why it matters — two or three sentences.</p>
+          <h3>Voice Biomarkers for Early Detection</h3>
+          <p>
+            I analyze dysphonia measures from sustained phonation — jitter,
+            shimmer, harmonics-to-noise ratio, pitch period entropy, and
+            nonlinear dynamical features — to detect early-stage Parkinson's
+            disease non-invasively.
+          </p>
         </article>
         <article class="card">
           <p class="card-kicker">Area 03</p>
-          <h3>Research area three</h3>
-          <p>Describe the problem, your approach, and why it matters — two or three sentences.</p>
+          <h3>Lightweight Diagnostics at the Edge</h3>
+          <p>
+            My thesis pipeline compressed an XGBoost model to a 1.8 MB footprint
+            with 8.4 ms inference on standard ARM mobile processors, bringing
+            screening within reach of low-power, low-connectivity clinics.
+          </p>
         </article>
       </div>
     </section>
@@ -106,33 +126,23 @@
     <section id="publications" class="container section">
       <h2>Publications</h2>
       <p class="section-intro">
-        Selected publications. A complete list is available on
-        <a href="#">Google Scholar</a>.
+        Peer-reviewed publications will be listed here as they appear. Current
+        working manuscript:
       </p>
       <ol class="pub-list">
-        <!-- EDIT: duplicate this entry for each publication -->
         <li>
-          <p class="pub-authors">First Author, <strong>Wasim Hezam</strong>, Last Author</p>
-          <p class="pub-title">Title of your publication</p>
-          <p class="pub-venue">Journal or Conference Name, 20XX</p>
-          <p class="pub-links">
-            <a href="#">PDF</a> · <a href="#">DOI</a> · <a href="#">Code</a>
+          <p class="pub-authors">W. Hezam, A. Al-Ssulami</p>
+          <p class="pub-title">
+            Explainable AI (XAI) for Clinically-Trusted Voice-Based Parkinson's
+            Disease Diagnostics: Bridging the Accuracy–Interpretability
+            Trade-off in Constrained Settings
           </p>
-        </li>
-        <li>
-          <p class="pub-authors">First Author, <strong>Wasim Hezam</strong>, Last Author</p>
-          <p class="pub-title">Title of your second publication</p>
-          <p class="pub-venue">Journal or Conference Name, 20XX</p>
-          <p class="pub-links">
-            <a href="#">PDF</a> · <a href="#">DOI</a>
+          <p class="pub-venue">
+            Target venue: IEEE Journal of Biomedical and Health Informatics · 2026
           </p>
-        </li>
-        <li>
-          <p class="pub-authors">First Author, <strong>Wasim Hezam</strong>, Last Author</p>
-          <p class="pub-title">Title of your third publication</p>
-          <p class="pub-venue">Journal or Conference Name, 20XX</p>
           <p class="pub-links">
-            <a href="#">PDF</a> · <a href="#">DOI</a>
+            <span class="status-pill">In preparation</span>
+            <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics">Code</a>
           </p>
         </li>
       </ol>
@@ -143,27 +153,24 @@
       <h2>Projects</h2>
       <div class="grid">
         <article class="card">
+          <p class="card-kicker">Research code</p>
+          <h3>pd_xai_voice_diagnostics</h3>
+          <p>
+            A leakage-free, collinearity-aware explainable AI benchmark for
+            voice-based Parkinson's disease diagnostics on the Oxford and Sakar
+            UCI datasets.
+          </p>
+          <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics">View on GitHub →</a>
+        </article>
+        <article class="card">
           <p class="card-kicker">Open source</p>
           <h3>dip-python-lab</h3>
           <p>
-            Clean-room Python implementations of Digital Image Processing
-            algorithms (Gonzalez &amp; Woods, 4th ed.), with invariant tests
-            and reproducible benchmarks.
+            Clean-room Python 3.11+ implementations of Digital Image Processing
+            algorithms (Gonzalez &amp; Woods, 4th ed.), with 73 invariant and
+            parity tests plus reproducible benchmarks across Chapters 1–12.
           </p>
           <a href="https://github.com/wasimhezam/dip-python-lab">View on GitHub →</a>
-        </article>
-        <!-- EDIT: replace or duplicate for your own projects -->
-        <article class="card">
-          <p class="card-kicker">Project</p>
-          <h3>Project two</h3>
-          <p>One sentence about what it does, the methods you used, and what you learned.</p>
-          <a href="#">View project →</a>
-        </article>
-        <article class="card">
-          <p class="card-kicker">Project</p>
-          <h3>Project three</h3>
-          <p>One sentence about what it does, the methods you used, and what you learned.</p>
-          <a href="#">View project →</a>
         </article>
       </div>
     </section>
@@ -172,29 +179,43 @@
     <section id="education" class="container section">
       <h2>Education</h2>
       <div class="timeline">
-        <!-- EDIT: degrees, institutions, years, thesis -->
         <article class="timeline-item">
-          <p class="timeline-date">[Year] — present</p>
+          <p class="timeline-date">Oct 2020 — Jul 2024</p>
           <div>
-            <h3>[Degree], [Field]</h3>
-            <p class="timeline-org">[University]</p>
-            <p class="timeline-desc">Advisor: [Name]. Thesis: [Title or topic].</p>
+            <h3>B.Sc. in Computer Science</h3>
+            <p class="timeline-org">Taiz University · Faculty of Applied Sciences · Ta'izz, Yemen</p>
+            <p class="timeline-desc">
+              Graduated with High Honors — rank 11 of 48 (top 25% of cohort),
+              cumulative score 84.19% (GPA 3.37 / 4.00). Medium of instruction:
+              English (official MOI certificate issued).
+            </p>
+            <p class="timeline-desc">
+              Thesis: <em>Architectural Optimization of Interpretable ML Models
+              for Early Parkinson's Disease Diagnosis</em> — advisor Dr.
+              Abdulrakeeb Al-Ssulami.
+            </p>
           </div>
         </article>
         <article class="timeline-item">
-          <p class="timeline-date">[Year] — [Year]</p>
+          <p class="timeline-date">Jan 2022 — Sep 2022</p>
           <div>
-            <h3>[Degree], [Field]</h3>
-            <p class="timeline-org">[University]</p>
-            <p class="timeline-desc">Thesis or final project: [Title or topic].</p>
+            <h3>Diploma in Graphic Design — Publicity &amp; Announcement</h3>
+            <p class="timeline-org">Arab Media Center Academy · Ta'izz, Yemen</p>
+            <p class="timeline-desc">
+              Grade: 91% · Visual communication, UI/UX foundations, and Adobe
+              Creative Suite.
+            </p>
           </div>
         </article>
         <article class="timeline-item">
-          <p class="timeline-date">[Year] — [Year]</p>
+          <p class="timeline-date">Sep 2019 — Dec 2019</p>
           <div>
-            <h3>[Degree], [Field]</h3>
-            <p class="timeline-org">[University]</p>
-            <p class="timeline-desc">Focus: [main subjects or final project].</p>
+            <h3>Diploma in Information Security — Network Security</h3>
+            <p class="timeline-org">Aljanad Center for Training &amp; Skills Development · Ta'izz, Yemen</p>
+            <p class="timeline-desc">
+              Grade: 95% · 240-hour intensive program covering ethical hacking
+              and network defense.
+            </p>
           </div>
         </article>
       </div>
@@ -203,22 +224,72 @@
     <!-- ============ EXPERIENCE ============ -->
     <section id="experience" class="container section">
       <h2>Experience</h2>
+
+      <h3 class="subsection-title">Research</h3>
       <div class="timeline">
-        <!-- EDIT: research, industry, or teaching positions -->
         <article class="timeline-item">
-          <p class="timeline-date">[Year] — present</p>
+          <p class="timeline-date">Jan 2026 — present</p>
           <div>
-            <h3>[Role, e.g. Research Assistant]</h3>
-            <p class="timeline-org">[Lab or Department], [University or Institute]</p>
-            <p class="timeline-desc">One or two lines on what you work on and what you contribute.</p>
+            <h3>Intern Researcher (Data &amp; AI)</h3>
+            <p class="timeline-org">YEMDAT — Yemeni Data Community · Hybrid</p>
+            <ul class="timeline-list">
+              <li>Collaborate with senior data scientists to construct empirical benchmarking suites evaluating predictive models on local data.</li>
+              <li>Design automated data cleaning, feature normalization, and statistical validation routines across multi-modal community repositories.</li>
+            </ul>
           </div>
         </article>
         <article class="timeline-item">
-          <p class="timeline-date">[Year] — [Year]</p>
+          <p class="timeline-date">Nov 2024 — Nov 2025</p>
           <div>
-            <h3>[Role]</h3>
-            <p class="timeline-org">[Organization]</p>
-            <p class="timeline-desc">One or two lines on your responsibilities and results.</p>
+            <h3>Environmental Data Researcher</h3>
+            <p class="timeline-org">Climatic Peace · Remote</p>
+            <ul class="timeline-list">
+              <li>Synthesized multivariate longitudinal environmental and socioeconomic datasets to generate analytical reports on climate vulnerability.</li>
+              <li>Constructed structured quantitative risk matrices to assess environmental instability indicators in high-uncertainty regions.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-date">Jul 2023 — Jul 2024</p>
+          <div>
+            <h3>Principal Researcher (Undergraduate Thesis)</h3>
+            <p class="timeline-org">Department of Computer Science, Taiz University · Advisor: Dr. Abdulrakeeb Al-Ssulami</p>
+            <p class="timeline-desc">
+              <em>Architectural Optimization of Interpretable ML Models for Early
+              Parkinson's Disease Diagnosis</em>
+            </p>
+            <ul class="timeline-list">
+              <li>Engineered an end-to-end Python pipeline using clinical acoustic datasets (Oxford PD and UCI Parkinson's Classification), analyzing jitter, shimmer, and harmonic-to-noise ratios.</li>
+              <li>Trained and tuned SVM, Random Forest, XGBoost, and Multi-Layer Perceptrons; achieved over 97.2% test accuracy with stratified 10-fold cross-validation and SMOTE.</li>
+              <li>Implemented TreeSHAP, KernelSHAP, and LIME to generate global and instance-level feature attributions mapped to clinical vocal pathologies.</li>
+              <li>Optimized model size and memory for sub-10 ms inference on low-power mobile microprocessors — no cloud GPUs required.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="subsection-title">Professional</h3>
+      <div class="timeline">
+        <article class="timeline-item">
+          <p class="timeline-date">Mar 2023 — Aug 2024</p>
+          <div>
+            <h3>Field Data Analyst &amp; Lead Collector</h3>
+            <p class="timeline-org">Assistance Foundation for Response and Development (ARD) · Ta'izz, Yemen</p>
+            <ul class="timeline-list">
+              <li>Directed field data collection for multiple humanitarian projects, maintaining a 99.9% data integrity standard using KoboToolbox and custom automated validation scripts.</li>
+              <li>Managed and secured sensitive humanitarian databases under strict data stewardship and confidentiality protocols.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-date">Feb 2022 — Jul 2024</p>
+          <div>
+            <h3>Systems Administrator &amp; Security Specialist</h3>
+            <p class="timeline-org">Self-Employed / Technical Consultant · Ta'izz, Yemen</p>
+            <ul class="timeline-list">
+              <li>Delivered penetration testing, network audits, and security assessments for 50+ clients using Wireshark, Nmap, and network vulnerability mitigation frameworks.</li>
+              <li>Configured Linux kernel parameters, automated maintenance tasks with Bash scripting, and maintained system uptime under severe power and connectivity constraints.</li>
+            </ul>
           </div>
         </article>
       </div>
@@ -227,16 +298,28 @@
     <!-- ============ TEACHING ============ -->
     <section id="teaching" class="container section">
       <h2>Teaching</h2>
-      <ul class="simple-list">
-        <!-- EDIT: courses you taught or supported -->
-        <li>
-          <span class="list-date">[Year]</span>
-          <div><strong>[Course name]</strong> — Teaching Assistant, [University]. One line on your role.</div>
-        </li>
-        <li>
-          <span class="list-date">[Year]</span>
-          <div><strong>[Course name]</strong> — Guest lecturer or tutor, [University]. One line on your role.</div>
-        </li>
+      <div class="timeline">
+        <article class="timeline-item">
+          <p class="timeline-date">Sep 2024 — present</p>
+          <div>
+            <h3>Assistant Lecturer &amp; Laboratory Lead</h3>
+            <p class="timeline-org">Department of Computer Science, Taiz University · Ta'izz, Yemen</p>
+            <ul class="timeline-list">
+              <li>Redesigned 90% of the practical laboratory curricula across ten core undergraduate courses — including Artificial Intelligence, Machine Learning, Operating Systems, and Data Structures — moving to modern Python and Linux-based frameworks.</li>
+              <li>Deliver weekly laboratory sessions for 150+ students in Python, Scikit-learn, NumPy, Matplotlib, OpenCV, and POSIX-compliant Linux systems programming.</li>
+              <li>Coordinate and proctor standardized examinations for 600+ students across computer science and engineering disciplines.</li>
+              <li>Mentor senior undergraduate students in experimental rigor, hyperparameter optimization, and data validation.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+      <p class="chips-label">Selected courses</p>
+      <ul class="chips" aria-label="Courses supported">
+        <li>Artificial Intelligence</li>
+        <li>Machine Learning</li>
+        <li>Operating Systems</li>
+        <li>Data Structures</li>
+        <li>Digital Image Processing</li>
       </ul>
     </section>
 
@@ -244,14 +327,36 @@
     <section id="awards" class="container section">
       <h2>Awards &amp; Honors</h2>
       <ul class="simple-list">
-        <!-- EDIT: scholarships, prizes, fellowships -->
         <li>
-          <span class="list-date">[Year]</span>
-          <div><strong>[Award or scholarship name]</strong> — [Organization].</div>
+          <span class="list-date">2026</span>
+          <div><strong>Egypt Scholars Student Support Award (ESSA)</strong> — merit-based award for high-achieving academic researchers.</div>
         </li>
         <li>
-          <span class="list-date">[Year]</span>
-          <div><strong>[Award name]</strong> — [Organization].</div>
+          <span class="list-date">2024</span>
+          <div><strong>High Honors Graduation Award</strong> — Taiz University; ranked 11th of 48 graduates (top 25% of cohort).</div>
+        </li>
+        <li>
+          <span class="list-date">2019</span>
+          <div><strong>Information Security Full Scholarship</strong> — Aljanad Center for Training &amp; Skills Development; 240-hour intensive program.</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ CONFERENCES & WORKSHOPS ============ -->
+    <section id="activities" class="container section">
+      <h2>Conferences &amp; Workshops</h2>
+      <ul class="simple-list">
+        <li>
+          <span class="list-date">Oct 2023</span>
+          <div><strong>3rd International Conference on Emerging Smart Technologies and Applications (eSmarTA 2023)</strong> — Taiz University, Ta'izz, Yemen · Attendee.</div>
+        </li>
+        <li>
+          <span class="list-date">Apr 2023</span>
+          <div><strong>1st Conference in Scientific Research</strong> — Yemeni Student Union in Turkey (Erzurum Branch) · Participant.</div>
+        </li>
+        <li>
+          <span class="list-date">Feb 2021</span>
+          <div><strong>Workshop: Writing, Presentation, and Publication of Scientific Research</strong> — YOSTR, Taiz University · Participant.</div>
         </li>
       </ul>
     </section>
@@ -261,28 +366,48 @@
       <h2>Skills</h2>
       <div class="two-col">
         <div>
-          <h3>Research</h3>
-          <ul class="chips">
-            <li>[Method]</li>
-            <li>[Analysis]</li>
-            <li>[Writing]</li>
-          </ul>
-        </div>
-        <div>
           <h3>Programming</h3>
           <ul class="chips">
-            <li>Python</li>
-            <li>NumPy</li>
-            <li>PyTorch</li>
-            <li>LaTeX</li>
-            <li>Git &amp; GitHub</li>
+            <li>Python (Expert)</li>
+            <li>C++</li>
+            <li>Java</li>
+            <li>Kotlin</li>
+            <li>SQL</li>
+            <li>Bash / Shell</li>
           </ul>
         </div>
         <div>
-          <h3>Languages</h3>
+          <h3>Machine Learning &amp; Data Science</h3>
           <ul class="chips">
-            <li>[Language]</li>
-            <li>[Language]</li>
+            <li>Scikit-learn</li>
+            <li>PyTorch</li>
+            <li>TensorFlow</li>
+            <li>XGBoost</li>
+            <li>SHAP</li>
+            <li>LIME</li>
+            <li>SMOTE</li>
+            <li>OpenCV</li>
+            <li>NumPy</li>
+            <li>SciPy</li>
+            <li>Pandas</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Systems &amp; Tools</h3>
+          <ul class="chips">
+            <li>Linux (kernel configuration, administration)</li>
+            <li>Git &amp; GitHub</li>
+            <li>Docker (basics)</li>
+            <li>KoboToolbox</li>
+            <li>LaTeX</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Spoken Languages</h3>
+          <ul class="chips">
+            <li>Arabic (Native)</li>
+            <li>English (Professional / B2)</li>
+            <li>German (A1)</li>
           </ul>
         </div>
       </div>
@@ -291,12 +416,14 @@
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="container section">
       <h2>Contact</h2>
-      <p>I am always happy to discuss research, teaching, or collaboration.</p>
-      <!-- EDIT: your email and profile URLs -->
+      <p>
+        I welcome inquiries about research collaboration, graduate study, or
+        teaching. Based in Ta'izz, Yemen.
+      </p>
       <ul class="contact-links">
         <li><a href="mailto:wasimhezam@gmail.com">wasimhezam@gmail.com</a></li>
         <li><a href="https://github.com/wasimhezam">GitHub</a></li>
-        <li><a href="#">LinkedIn</a></li>
+        <li><a href="https://linkedin.com/in/wasimhezam">LinkedIn</a></li>
       </ul>
     </section>
 
