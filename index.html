@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wasim Hezam</title>
-  <meta name="description" content="Personal website of Wasim Hezam.">
+  <title>Wasim Hezam — Academic Portfolio</title>
+  <meta name="description" content="Academic portfolio of Wasim Hezam: research, publications, projects, teaching, and CV.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -15,7 +15,9 @@
       <a class="logo" href="#top" aria-label="Back to top">WH</a>
       <nav aria-label="Main">
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#teaching">Teaching</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -25,71 +27,274 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero container">
-      <p class="eyebrow">Hello, I'm</p>
-      <h1>Wasim Hezam</h1>
-      <!-- EDIT: one sentence about what you do / are learning -->
-      <p class="tagline">
-        A short tagline goes here — for example, what you study, build, or are
-        currently learning.
-      </p>
-      <div class="actions">
-        <a class="button primary" href="#projects">View my work</a>
-        <a class="button" href="#contact">Get in touch</a>
+      <div class="hero-text">
+        <p class="eyebrow">Academic portfolio</p>
+        <h1>Wasim Hezam</h1>
+        <!-- EDIT: your current role and affiliation -->
+        <p class="role">Researcher in [Your Field]</p>
+        <p class="affiliation">[Department], [University]</p>
+        <!-- EDIT: one sentence on your research -->
+        <p class="tagline">
+          I study [your research area]. One sentence about the problem you work
+          on and why it matters.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="cv.pdf">Download CV</a>
+          <a class="button" href="#contact">Contact</a>
+        </div>
+        <!-- EDIT: replace # with your profile URLs -->
+        <ul class="quick-links" aria-label="Profiles">
+          <li><a href="https://github.com/wasimhezam">GitHub</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
       </div>
+      <!-- EDIT: replace this initials block with a photo:
+           <img class="avatar" src="photo.jpg" alt="Portrait of Wasim Hezam"> -->
+      <div class="avatar" aria-hidden="true">WH</div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section id="about" class="container section">
       <h2>About</h2>
-      <!-- EDIT: 2–3 sentences about yourself -->
       <p>
-        Write a short paragraph about yourself here. Where are you from, what are
-        you studying or working on, and what excites you?
+        I am a [position] at [University or Institute]. My work focuses on
+        [research area], particularly [specific topic]. I am interested in
+        [the broader question that motivates your work].
       </p>
-      <!-- EDIT: replace with your real skills -->
-      <ul class="chips" aria-label="Skills">
-        <li>Skill one</li>
-        <li>Skill two</li>
-        <li>Skill three</li>
+      <p>
+        Before that, I studied [field] at [University] and worked on
+        [project or topic]. I care about [reproducibility, open science,
+        teaching, etc.], and I enjoy [what you enjoy doing].
+      </p>
+      <!-- EDIT: your research keywords -->
+      <ul class="chips" aria-label="Research keywords">
+        <li>Research area</li>
+        <li>Method or tool</li>
+        <li>Application domain</li>
       </ul>
+    </section>
+
+    <!-- ============ RESEARCH ============ -->
+    <section id="research" class="container section">
+      <h2>Research</h2>
+      <p class="section-intro">
+        My research sits at the intersection of [area one] and [area two].
+        Below are the questions I am currently working on.
+      </p>
+      <div class="grid">
+        <!-- EDIT: one card per research direction -->
+        <article class="card">
+          <p class="card-kicker">Area 01</p>
+          <h3>Research area one</h3>
+          <p>Describe the problem, your approach, and why it matters — two or three sentences.</p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Area 02</p>
+          <h3>Research area two</h3>
+          <p>Describe the problem, your approach, and why it matters — two or three sentences.</p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Area 03</p>
+          <h3>Research area three</h3>
+          <p>Describe the problem, your approach, and why it matters — two or three sentences.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PUBLICATIONS ============ -->
+    <section id="publications" class="container section">
+      <h2>Publications</h2>
+      <p class="section-intro">
+        Selected publications. A complete list is available on
+        <a href="#">Google Scholar</a>.
+      </p>
+      <ol class="pub-list">
+        <!-- EDIT: duplicate this entry for each publication -->
+        <li>
+          <p class="pub-authors">First Author, <strong>Wasim Hezam</strong>, Last Author</p>
+          <p class="pub-title">Title of your publication</p>
+          <p class="pub-venue">Journal or Conference Name, 20XX</p>
+          <p class="pub-links">
+            <a href="#">PDF</a> · <a href="#">DOI</a> · <a href="#">Code</a>
+          </p>
+        </li>
+        <li>
+          <p class="pub-authors">First Author, <strong>Wasim Hezam</strong>, Last Author</p>
+          <p class="pub-title">Title of your second publication</p>
+          <p class="pub-venue">Journal or Conference Name, 20XX</p>
+          <p class="pub-links">
+            <a href="#">PDF</a> · <a href="#">DOI</a>
+          </p>
+        </li>
+        <li>
+          <p class="pub-authors">First Author, <strong>Wasim Hezam</strong>, Last Author</p>
+          <p class="pub-title">Title of your third publication</p>
+          <p class="pub-venue">Journal or Conference Name, 20XX</p>
+          <p class="pub-links">
+            <a href="#">PDF</a> · <a href="#">DOI</a>
+          </p>
+        </li>
+      </ol>
     </section>
 
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="container section">
       <h2>Projects</h2>
       <div class="grid">
-
-        <!-- EDIT: duplicate this card for each project -->
         <article class="card">
-          <h3>Project one</h3>
-          <p>One sentence about what it does and what you learned building it.</p>
-          <a href="#" aria-label="View Project one">View project →</a>
+          <p class="card-kicker">Open source</p>
+          <h3>dip-python-lab</h3>
+          <p>
+            Clean-room Python implementations of Digital Image Processing
+            algorithms (Gonzalez &amp; Woods, 4th ed.), with invariant tests
+            and reproducible benchmarks.
+          </p>
+          <a href="https://github.com/wasimhezam/dip-python-lab">View on GitHub →</a>
         </article>
-
+        <!-- EDIT: replace or duplicate for your own projects -->
         <article class="card">
+          <p class="card-kicker">Project</p>
           <h3>Project two</h3>
-          <p>One sentence about what it does and what you learned building it.</p>
-          <a href="#" aria-label="View Project two">View project →</a>
+          <p>One sentence about what it does, the methods you used, and what you learned.</p>
+          <a href="#">View project →</a>
         </article>
-
         <article class="card">
+          <p class="card-kicker">Project</p>
           <h3>Project three</h3>
-          <p>One sentence about what it does and what you learned building it.</p>
-          <a href="#" aria-label="View Project three">View project →</a>
+          <p>One sentence about what it does, the methods you used, and what you learned.</p>
+          <a href="#">View project →</a>
         </article>
+      </div>
+    </section>
 
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="container section">
+      <h2>Education</h2>
+      <div class="timeline">
+        <!-- EDIT: degrees, institutions, years, thesis -->
+        <article class="timeline-item">
+          <p class="timeline-date">[Year] — present</p>
+          <div>
+            <h3>[Degree], [Field]</h3>
+            <p class="timeline-org">[University]</p>
+            <p class="timeline-desc">Advisor: [Name]. Thesis: [Title or topic].</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-date">[Year] — [Year]</p>
+          <div>
+            <h3>[Degree], [Field]</h3>
+            <p class="timeline-org">[University]</p>
+            <p class="timeline-desc">Thesis or final project: [Title or topic].</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-date">[Year] — [Year]</p>
+          <div>
+            <h3>[Degree], [Field]</h3>
+            <p class="timeline-org">[University]</p>
+            <p class="timeline-desc">Focus: [main subjects or final project].</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="container section">
+      <h2>Experience</h2>
+      <div class="timeline">
+        <!-- EDIT: research, industry, or teaching positions -->
+        <article class="timeline-item">
+          <p class="timeline-date">[Year] — present</p>
+          <div>
+            <h3>[Role, e.g. Research Assistant]</h3>
+            <p class="timeline-org">[Lab or Department], [University or Institute]</p>
+            <p class="timeline-desc">One or two lines on what you work on and what you contribute.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-date">[Year] — [Year]</p>
+          <div>
+            <h3>[Role]</h3>
+            <p class="timeline-org">[Organization]</p>
+            <p class="timeline-desc">One or two lines on your responsibilities and results.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ TEACHING ============ -->
+    <section id="teaching" class="container section">
+      <h2>Teaching</h2>
+      <ul class="simple-list">
+        <!-- EDIT: courses you taught or supported -->
+        <li>
+          <span class="list-date">[Year]</span>
+          <div><strong>[Course name]</strong> — Teaching Assistant, [University]. One line on your role.</div>
+        </li>
+        <li>
+          <span class="list-date">[Year]</span>
+          <div><strong>[Course name]</strong> — Guest lecturer or tutor, [University]. One line on your role.</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ AWARDS ============ -->
+    <section id="awards" class="container section">
+      <h2>Awards &amp; Honors</h2>
+      <ul class="simple-list">
+        <!-- EDIT: scholarships, prizes, fellowships -->
+        <li>
+          <span class="list-date">[Year]</span>
+          <div><strong>[Award or scholarship name]</strong> — [Organization].</div>
+        </li>
+        <li>
+          <span class="list-date">[Year]</span>
+          <div><strong>[Award name]</strong> — [Organization].</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="container section">
+      <h2>Skills</h2>
+      <div class="two-col">
+        <div>
+          <h3>Research</h3>
+          <ul class="chips">
+            <li>[Method]</li>
+            <li>[Analysis]</li>
+            <li>[Writing]</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Programming</h3>
+          <ul class="chips">
+            <li>Python</li>
+            <li>NumPy</li>
+            <li>PyTorch</li>
+            <li>LaTeX</li>
+            <li>Git &amp; GitHub</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <ul class="chips">
+            <li>[Language]</li>
+            <li>[Language]</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="container section">
       <h2>Contact</h2>
-      <p>Have a question or want to work together? Reach out.</p>
+      <p>I am always happy to discuss research, teaching, or collaboration.</p>
+      <!-- EDIT: your email and profile URLs -->
       <ul class="contact-links">
-        <!-- EDIT: your email address -->
         <li><a href="mailto:wasimhezam@gmail.com">wasimhezam@gmail.com</a></li>
         <li><a href="https://github.com/wasimhezam">GitHub</a></li>
-        <!-- EDIT: your LinkedIn URL (or delete this line) -->
         <li><a href="#">LinkedIn</a></li>
       </ul>
     </section>
@@ -97,8 +302,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© 2026 Wasim Hezam</p>
+    <div class="container footer-inner">
+      <p>© 2026 Wasim Hezam · Last updated December 2026</p>
+      <a href="#top">Back to top ↑</a>
     </div>
   </footer>
 
