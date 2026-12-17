@@ -249,6 +249,23 @@ img.avatar { object-fit: cover; }
   font-size: 0.92rem;
 }
 
+/* ---------- Justified prose ---------- */
+.hero p,
+.section p,
+.site-footer p,
+.timeline-list li,
+.simple-list div {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+.section .timeline-date {
+  text-align: left;
+  hyphens: manual;
+}
+
 /* ---------- Skill chips ---------- */
 .chips {
   display: flex;
