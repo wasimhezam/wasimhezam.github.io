@@ -1,0 +1,28 @@
+{
+  "name": "Wasim Hezam — Academic Portfolio",
+  "short_name": "Wasim Hezam",
+  "description": "Academic portfolio of Wasim Hezam: explainable AI, leakage-free clinical machine learning, and health data governance.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/avatar.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Wasim Hezam — Curriculum Vitae</title>
+  <style>
+    @page { size: A4; margin: 12mm 15mm; }
+
+    * { box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    body {
+      margin: 0;
+      background: #ececec;
+      color: #111111;
+      font-family: "DejaVu Sans", Arial, Helvetica, sans-serif;
+      font-size: 9pt;
+      line-height: 1.32;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      padding: 12mm 15mm;
+      background: #ffffff;
+      box-shadow: 0 2px 16px rgba(0, 0, 0, 0.14);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header.cv-head {
+      padding-bottom: 8px;
+      border-bottom: 2px solid #111111;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "DejaVu Serif", Georgia, "Times New Roman", serif;
+      font-size: 23pt;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+    }
+
+    .cv-title {
+      margin: 2px 0 0;
+      font-size: 10.2pt;
+      font-weight: 700;
+    }
+
+    .cv-contact {
+      margin: 4px 0 0;
+      color: #333333;
+      font-size: 8.4pt;
+      line-height: 1.4;
+    }
+
+    .cv-contact span + span::before {
+      content: " · ";
+      color: #777777;
+    }
+
+    section { margin-top: 9px; }
+
+    h2 {
+      margin: 0 0 4px;
+      padding-bottom: 1.5px;
+      border-bottom: 1px solid #bbbbbb;
+      font-family: "DejaVu Serif", Georgia, "Times New Roman", serif;
+      font-size: 9.8pt;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+    }
+
+    p { margin: 0; }
+
+    .profile { text-align: justify; hyphens: auto; }
+
+    .entry {
+      margin-top: 5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:first-of-type { margin-top: 0; }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .entry-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+    }
+
+    .entry-date {
+      flex: 0 0 auto;
+      color: #444444;
+      font-size: 8.4pt;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .entry-org {
+      margin-top: 1px;
+      color: #333333;
+      font-size: 8.6pt;
+      font-style: italic;
+    }
+
+    ul {
+      margin: 2px 0 0;
+      padding-left: 14px;
+    }
+
+    li { margin: 1px 0; }
+
+    .compact {
+      margin-top: 4px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .compact .entry-head { display: block; }
+    .compact .entry-date { font-weight: 600; }
+    .compact .entry-date::before { content: " · "; color: #777777; font-weight: 400; }
+    .compact .entry-title { font-size: 9.3pt; }
+    .compact p { margin-top: 0; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px 22px;
+      margin-top: 2px;
+    }
+
+    .two-col ul { margin: 0; padding-left: 14px; }
+    .two-col li { margin: 1px 0; }
+
+    .skill-line { margin-top: 1.5px; }
+    .skill-line strong { font-weight: 700; }
+
+    .interests { margin-top: 1px; color: #333333; }
+
+    .refs {
+      margin-top: 1px;
+      padding: 6px 9px;
+      border: 1px solid #cccccc;
+      background: #f8f8f8;
+      text-align: justify;
+      font-size: 8.7pt;
+    }
+
+    .links a { text-decoration: underline; text-decoration-color: #999999; }
+
+    @media print {
+      body { background: #ffffff; }
+      .sheet {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="cv-head">
+      <h1>Wasim Hezam</h1>
+      <p class="cv-title">Computer Science Researcher &amp; Assistant Lecturer</p>
+      <p class="cv-contact">
+        <span>Ta'izz, Yemen</span>
+        <span><a href="mailto:wasimhezam@gmail.com">wasimhezam@gmail.com</a></span>
+        <span><a href="https://wasimhezam.github.io/">wasimhezam.github.io</a></span>
+        <span><a href="https://linkedin.com/in/wasimhezam">linkedin.com/in/wasimhezam</a></span>
+        <span><a href="https://github.com/wasimhezam">github.com/wasimhezam</a></span>
+      </p>
+    </header>
+
+    <section>
+      <h2>Research Profile</h2>
+      <p class="profile">
+        Computer Science researcher and Assistant Lecturer specializing in Explainable
+        Artificial Intelligence (XAI), clinical machine learning, and secure software
+        architecture. Experienced in building and auditing interpretable diagnostic pipelines
+        for resource-constrained settings, with a focus on leakage-free evaluation, explanation
+        stability, and reproducible open science. Seeking a fully funded Ph.D. opportunity to
+        advance trustworthy clinical AI, robustness under distribution shift, and
+        privacy-preserving health data systems.
+      </p>
+      <p class="interests">
+        <strong>Research interests:</strong> explainable and trustworthy AI; clinical machine
+        learning; voice biomarkers; leakage-free evaluation; health data governance.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">B.Sc. in Computer Science</span>
+          <span class="entry-date">Oct 2020 – Jul 2024</span>
+        </div>
+        <p class="entry-org">Taiz University, Faculty of Applied Sciences · Ta'izz, Yemen · English-medium program</p>
+        <p>
+          Graduated with High Honors: ranked 11th of 48 graduates (top 25% of cohort);
+          cumulative average 84.19% (GPA 3.37 / 4.00 equivalent). Medium of instruction:
+          English (official MOI certificate issued).
+        </p>
+        <p>
+          <strong>Thesis:</strong> <em>Machine Learning for Early Parkinson's Disease Diagnosis:
+          A Voice-Based Approach.</em> Supervisor: Dr. Abdulrakeeb Al-Ssulami. Applied acoustic
+          feature extraction, classical ensembles, neural models, and SHAP/LIME attribution to
+          sustained-phonation recordings; audited subject-level leakage, collinearity, and
+          explanation stability. Core coursework: Machine Learning, Neural Networks, Advanced
+          Algorithms, Operating Systems, Systems Analysis &amp; Design, Information Security.
+        </p>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Diplomas</span>
+          <span class="entry-date">2019 – 2022</span>
+        </div>
+        <p>
+          <strong>Diploma in Graphic Design &amp; Visual Communication</strong>, Arab Media
+          Center Academy (2022; grade 91%) · <strong>Diploma in Information Security</strong>,
+          Aljanad Center for Training &amp; Skills Development (2019; grade 95%; 240-hour program;
+          selected as 1 of 7 scholarship recipients from over 350 applicants).
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Academic &amp; Research Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Assistant Lecturer &amp; Research Lead</span>
+          <span class="entry-date">Sep 2024 – Present</span>
+        </div>
+        <p class="entry-org">Department of Computer Science, Taiz University · Ta'izz, Yemen</p>
+        <ul>
+          <li>Deliver undergraduate laboratory sessions in Machine Learning, Operating Systems, Digital Image Processing, and Introduction to Cryptography using Python, scikit-learn, NumPy, Matplotlib, and OpenCV.</li>
+          <li>Led the redesign of 90% of laboratory curricula across 10 core courses toward Python and Linux-based frameworks; authored a formal departmental proposal (April 2026) to modernize the Computer Science undergraduate study plan.</li>
+          <li>Advise the Department Chair on network laboratory audits and AI/cybersecurity curriculum gaps; coordinate examination logistics for 600+ students across engineering tracks.</li>
+          <li>Mentor undergraduate students in experimental design, reproducible model evaluation, and technical documentation.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Principal Investigator Account — PPMI Longitudinal Data Study</span>
+          <span class="entry-date">2026 – Present</span>
+        </div>
+        <p class="entry-org">LONI / Image and Data Archive (IDA) · Independent Research</p>
+        <ul>
+          <li>Approved Principal Investigator on the LONI/IDA portal for the Parkinson's Progression Markers Initiative (PPMI) multimodal dataset; structuring a longitudinal analysis protocol prior to model execution.</li>
+        </ul>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Public Policy &amp; Digital Health Researcher (Policy Lab Fellow)</span>
+          <span class="entry-date">Jun 2026 – Aug 2026</span>
+        </div>
+        <p class="entry-org">Center for Peace and Climate Studies &amp; Friedrich-Ebert-Stiftung (FES) · Taiz, Yemen</p>
+        <ul>
+          <li>Drafted an evidence-based policy paper on digital health data governance and electronic health record (EHR) interoperability between rural and urban healthcare facilities in Taiz Governorate.</li>
+        </ul>
+      </div>
+      <div class="compact">
+        <p><span class="entry-title">Intern Researcher (Data &amp; AI)</span><span class="entry-date">2026 – Present</span></p>
+        <p class="entry-org">YEMDAT — Yemeni Data Community · Hybrid</p>
+        <p>Collaborate with AI specialists to develop and evaluate data-driven capabilities for local development.</p>
+      </div>
+      <div class="compact">
+        <p><span class="entry-title">Research &amp; Development Volunteer</span><span class="entry-date">Aug 2025 – Present</span></p>
+        <p class="entry-org">United Nations Volunteers (UNV) · Remote</p>
+        <p>Contribute technical research and content synthesis for development initiatives aligned with the UN 2030 Agenda.</p>
+      </div>
+      <div class="compact">
+        <p><span class="entry-title">Environmental Data Researcher</span><span class="entry-date">Nov 2024 – Present</span></p>
+        <p class="entry-org">Climatic Peace · Remote</p>
+        <p>Synthesize environmental datasets to draft advocacy reports on climate resilience and sustainability policy in conflict-affected regions.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Professional &amp; Software Engineering Experience</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Field Data Analyst &amp; Lead Collector</span>
+          <span class="entry-date">Mar 2023 – Aug 2024</span>
+        </div>
+        <p class="entry-org">Assistance Foundation for Response and Development (ARD) · Ta'izz, Yemen</p>
+        <ul>
+          <li>Managed end-to-end data lifecycles for 3+ humanitarian projects, enforcing validation protocols that maintained 99.9% data integrity via KoboToolbox; secured sensitive databases under strict confidentiality protocols.</li>
+        </ul>
+      </div>
+      <div class="compact">
+        <p><span class="entry-title">Security Specialist &amp; System Administrator</span><span class="entry-date">Feb 2022 – Jul 2024</span></p>
+        <p class="entry-org">Self-Employed · Ta'izz, Yemen</p>
+        <p>Delivered penetration testing, vulnerability audits, and full-stack IT infrastructure diagnostics for 50+ clients; configured Linux systems and automated maintenance tasks with Bash under severe power and connectivity constraints.</p>
+      </div>
+      <div class="compact">
+        <p><span class="entry-title">Software Engineer (Mobile &amp; Web Systems)</span><span class="entry-date">Sep 2019 – May 2024</span></p>
+        <p class="entry-org">Freelance · Ta'izz, Yemen</p>
+        <p>Developed health-tracking and diagnostic mobile applications (Flutter, Java, Kotlin) and engineered hybrid web architectures (Node.js, PHP, MySQL) for international clients.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Publications, Presentations &amp; Research Software</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Conference Poster &amp; Manuscript in Preparation</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <p>
+          W. Hezam, “High-Fidelity Diagnostic Biomarkers or Methodological Artifacts? A Robust
+          Clinical ML Framework for Parkinson's Disease Voice Classification.” Poster
+          presentation, 4th Student Research &amp; Innovation Conference (4SRIC), Taiz
+          University, Ta'izz, Yemen, June 2026 (Project ID: 4SRIC-0033). Manuscript in
+          preparation; not yet peer reviewed.
+        </p>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <span class="entry-title">Open Research Software</span>
+          <span class="entry-date">2026</span>
+        </div>
+        <p class="links">
+          <em>pd_xai_voice_diagnostics</em> — leakage-free, collinearity-aware XAI benchmark for
+          voice-based Parkinson's disease diagnostics on the Oxford and Sakar UCI cohorts.
+          <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics">github.com/wasimhezam/pd_xai_voice_diagnostics</a>
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Awards, Honors &amp; Professional Development</h2>
+      <div class="two-col">
+        <ul>
+          <li><strong>Egypt Scholars Student Support Award (ESSA)</strong> — merit-based graduate application support (2026).</li>
+          <li><strong>Climate Change AI Virtual Summer School</strong> — ML for climate science and energy systems (2026).</li>
+          <li><strong>McKinsey.org Forward Program</strong> — structured problem-solving and analytical communication (2026).</li>
+        </ul>
+        <ul>
+          <li><strong>Akadeemy Top Active Participant Award</strong> — Graduate Scholarship Bootcamp (2026).</li>
+          <li><strong>High Honors Graduation Award</strong> — Taiz University; rank 11/48, average 84.19% (2024).</li>
+          <li><strong>Competitive Full Scholarship</strong> — Diploma in Information Security; 1 of 7 from 350+ applicants (2019).</li>
+        </ul>
+      </div>
+      <p class="interests">
+        <strong>Memberships:</strong> United Nations Volunteers (UNV); Climatic Peace; United
+        Beyond Borders. <strong>Conference participation:</strong> eSmarTA 2023 (attendee);
+        4SRIC 2026 (poster presenter).
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills &amp; Languages</h2>
+      <p class="skill-line"><strong>Machine Learning &amp; XAI:</strong> Python, scikit-learn, PyTorch, TensorFlow, Keras, XGBoost, SHAP, LIME, NumPy, Pandas, Matplotlib, OpenCV.</p>
+      <p class="skill-line"><strong>Software &amp; Systems:</strong> C++, Java, Kotlin, JavaScript (Node.js), PHP, SQL, Flutter, Bash/Linux, Git/GitHub, LaTeX, software architecture, object-oriented design.</p>
+      <p class="skill-line"><strong>Security &amp; Data:</strong> penetration testing (Wireshark, Nmap, Aircrack-ng), network security protocols, Linux administration, KoboToolbox, data validation, reproducible pipelines.</p>
+      <p class="skill-line"><strong>Languages:</strong> Arabic (native), English (fluent / academic proficiency; English-medium B.Sc.), German (intermediate), Spanish (elementary).</p>
+    </section>
+
+    <section>
+      <h2>References</h2>
+      <p class="refs">
+        References are available upon request. Referee contact details are provided directly
+        to hiring and admissions committees.
+      </p>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /cv/Wasim_Hezam_CV.html
+
+Sitemap: https://wasimhezam.github.io/sitemap.xml

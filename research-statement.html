@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Statement — Wasim Hezam</title>
+  <meta name="description" content="Research statement of Wasim Hezam: trustworthy clinical machine learning, leakage-free evaluation, and explainable AI for low-resource diagnostics.">
+  <meta name="author" content="Wasim Hezam">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wasimhezam.github.io/research-statement.html">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="/style.css?v=3">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Wasim Hezam — Academic Portfolio">
+  <meta property="og:title" content="Research Statement — Wasim Hezam">
+  <meta property="og:description" content="Trustworthy clinical machine learning for low-resource diagnostics: leakage-free evaluation, explainable AI, and health data governance.">
+  <meta property="og:url" content="https://wasimhezam.github.io/research-statement.html">
+  <meta property="og:image" content="https://wasimhezam.github.io/social-card.png">
+  <meta property="og:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Research Statement — Wasim Hezam">
+  <meta name="twitter:description" content="Trustworthy clinical machine learning for low-resource diagnostics.">
+  <meta name="twitter:image" content="https://wasimhezam.github.io/social-card.png">
+  <meta name="twitter:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University.">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/" aria-label="Wasim Hezam — home">
+        <img src="/favicon.png?v=3" width="36" height="36" alt="">
+        <span class="logo-text">Wasim Hezam</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/#research" aria-current="true">Research</a>
+        <a href="/#publications">Publications</a>
+        <a href="/#teaching">Teaching</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <a class="header-cv" href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf">CV <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <article>
+      <header class="container page-hero">
+        <p class="breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/#research">Research</a><span aria-hidden="true">/</span>Research statement
+        </p>
+        <p class="eyebrow">Research statement</p>
+        <h1 class="page-title">Research Statement</h1>
+        <p class="page-subtitle">Trustworthy clinical machine learning for low-resource diagnostics</p>
+        <p class="statement-meta">
+          Wasim Hezam · Assistant Lecturer, Department of Computer Science, Taiz University ·
+          Ta'izz, Yemen · Updated December 2026
+        </p>
+        <p class="print-only">wasimhezam@gmail.com · wasimhezam.github.io · github.com/wasimhezam</p>
+        <div class="page-actions">
+          <a class="button primary" href="/research-statement.pdf">Download PDF</a>
+          <a class="button" href="/">Back to portfolio</a>
+          <a class="button" href="mailto:wasimhezam@gmail.com">Email</a>
+        </div>
+      </header>
+
+      <div class="container">
+        <section class="section statement" id="statement">
+          <h2>The problem I care about</h2>
+          <p>
+            The communities with the highest burden of neurological disease often
+            have the least access to specialist diagnosis. In Yemen, as in many
+            low-resource settings, a patient with early Parkinson's disease may wait
+            years for a neurologist or a neuroimaging study that is unavailable
+            locally. Voice is an attractive signal in this context: non-invasive,
+            inexpensive, and collectible on ordinary devices. But a low-cost test is
+            useful only if clinicians can trust it. That requires models that
+            generalize to new speakers, evaluations that reflect deployment, and
+            explanations that are stable enough to inform care rather than merely
+            decorate a paper.
+          </p>
+
+          <h2>What I have built so far</h2>
+          <p>
+            My undergraduate thesis at Taiz University developed a voice-based
+            Parkinson's disease pipeline comparing classical ensembles and neural
+            models with SHAP and LIME. That work led me to a methodological question
+            that now defines my research: how much of a high voice-diagnostic score
+            survives once speaker leakage, pre-split resampling, and collinearity are
+            removed? I built <em>pd_xai_voice_diagnostics</em> to answer it.
+          </p>
+          <p>
+            The benchmark evaluates five model families under five validation regimes
+            on the Oxford and Sakar UCI cohorts, across 10 seeds × 5 folds. It then
+            audits explanations for cross-fold rank stability, deletion faithfulness,
+            SHAP–LIME agreement, and collinearity-grouped attribution. The results
+            are sobering: pre-split SMOTE inflated balanced accuracy by up to +30.61
+            percentage points, and raw feature rankings were unstable when acoustic
+            features were highly collinear. Grouping Shapley attributions by
+            physiological acoustic family improved stability, while LIME collapsed
+            in high-dimensional acoustic space. Those failure modes are rarely
+            reported in clinical machine learning papers. I presented the work as a
+            poster at 4SRIC 2026; a manuscript is in preparation.
+          </p>
+
+          <h2>The questions I want to pursue</h2>
+          <ul>
+            <li>
+              <strong>Reliable evaluation for clinical voice AI.</strong> How should
+              voice-based diagnostic models be evaluated when recordings are
+              repeated, speakers are few, and cohorts shift? I want to develop
+              participant-level evaluation protocols that combine subject-isolated
+              validation, calibration, and leakage audits, and to test how those
+              protocols transfer across cohorts and care settings.
+            </li>
+            <li>
+              <strong>Explanations that survive deployment.</strong> Post-hoc
+              explanations are often treated as evidence of trustworthiness. I want
+              to test when they actually are: under collinearity, distribution shift,
+              and model change. My current work suggests that grouping attributions
+              by physiological meaning can stabilize explanations, but we need
+              prospective tests of whether those explanations help clinicians make
+              better decisions.
+            </li>
+            <li>
+              <strong>Auditable, privacy-preserving systems for low-resource care.</strong>
+              A model is only one component of a clinical system. I want to study how
+              voice diagnostics can be packaged with audit trails, data-governance
+              controls, and privacy-preserving training so that deployment is
+              feasible in clinics with limited connectivity and compute.
+            </li>
+          </ul>
+
+          <h2>Why this matters</h2>
+          <p>
+            The immediate goal is a rigorous, open benchmark that other researchers
+            can use to avoid known methodological traps. The longer-term goal is to
+            contribute methods that make trustworthy clinical AI a practical
+            possibility in places like Yemen — not by promising a fully autonomous
+            diagnostic, but by building evidence that clinicians, patients, and
+            policymakers can examine. My work on health data governance in Taiz
+            Governorate — examining electronic health record interoperability
+            between rural and urban facilities — is part of the same agenda:
+            technical models must be matched with the institutional arrangements
+            that determine whether data can be used responsibly and whether care can
+            actually follow a diagnosis.
+          </p>
+
+          <h2>Current work and availability</h2>
+          <p>
+            Current work includes extending the PD voice benchmark toward external
+            validation and longitudinal analysis through an approved Principal
+            Investigator account on the LONI/IDA portal for the Parkinson's
+            Progression Markers Initiative (PPMI). I am also preparing the benchmark
+            manuscript for submission. I am seeking a fully funded PhD opportunity to
+            continue this research agenda at the intersection of trustworthy machine
+            learning, clinical validation, and health systems.
+          </p>
+
+          <p>
+            <a class="text-link" href="/research/pd-xai-voice-diagnostics/">Read the case study →</a>
+            &nbsp;·&nbsp;
+            <a class="text-link" href="/cv/Wasim_Hezam_CV.pdf">Download CV →</a>
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Wasim Hezam · Last updated December 2026</p>
+      <div class="footer-links">
+        <a href="/research-statement.pdf">Research statement (PDF)</a>
+        <a href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf">CV</a>
+        <a href="/">Portfolio</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
