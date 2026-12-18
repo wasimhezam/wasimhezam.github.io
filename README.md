@@ -38,4 +38,9 @@ python3 -m http.server 8000
 - No frameworks, build tools, analytics, or tracking.
 - Contact: wasimhezam@gmail.com
 
-© 2026 Wasim Hezam. All rights reserved. See [LICENSE](LICENSE).
+## License
+
+- **HTML and CSS source code:** [MIT License](LICENSE) — you may reuse the markup, styling, and layout code.
+- **Personal, academic, and branding content:** all rights reserved — see [LICENSE-CONTENT](LICENSE-CONTENT). This covers the CV, research statement, case study text and figures, publications, headshot, emblem/images, name, affiliation, and contact details. If you reuse the code, remove or replace this content.
+
+© 2026 Wasim Hezam.
