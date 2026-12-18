@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you reference this website or use its material, please cite it as below."
+title: "Wasim Hezam — Academic Website"
+type: software
+authors:
+  - family-names: Hezam
+    given-names: Wasim
+    website: "https://wasimhezam.github.io"
+repository-code: "https://github.com/wasimhezam/wasimhezam.github.io"
+url: "https://wasimhezam.github.io"
+abstract: "Personal academic website of Wasim Hezam, Assistant Lecturer in Computer Science & AI at Taiz University. The site covers research on explainable AI, leakage-free clinical machine learning, and health data governance, together with publications, CV, and contact information."
+keywords:
+  - academic website
+  - personal website
+  - explainable AI
+  - clinical machine learning
+  - Parkinson's disease
+  - health data governance
