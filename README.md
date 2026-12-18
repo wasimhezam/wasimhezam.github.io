@@ -11,7 +11,7 @@ Personal academic website of **Wasim Hezam**, Assistant Lecturer in Computer Sci
 - `index.html` — homepage: About, Research Vision, Research, Publications & Presentations, Projects, Education, Experience, Teaching, Awards, Conferences & Workshops, Core Skills, and Contact
 - `research/pd-xai-voice-diagnostics/` — case study on leakage audits and explainable AI reliability for Parkinson's voice diagnostics, with result figures
 - `research-statement.html` / `research-statement.pdf` — research statement (web and 2-page PDF)
-- `cv/Wasim_Hezam_CV.pdf` — public-safe CV; `cv/Wasim_Hezam_CV.html` is its editable source
+- `cv/Wasim_Hezam_CV.pdf` — curriculum vitae (PDF); `cv/Wasim_Hezam_CV.html` is its editable source
 - `style.css` — shared styling, responsive rules, and automatic dark mode
 - `404.html` — custom not-found page
 - `robots.txt`, `sitemap.xml`, `site.webmanifest` — search-engine and browser metadata
