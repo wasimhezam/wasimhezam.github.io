@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>High-Fidelity Diagnostic Biomarkers or Methodological Artifacts? — Research case study · Wasim Hezam</title>
-  <meta name="description" content="A leakage-aware, explainability-audited benchmark for voice-based Parkinson's disease classification on the Oxford and Sakar UCI cohorts.">
+  <meta name="description" content="A leakage-free, collinearity-aware, and sanity-audited explainable AI benchmark (v1.1.0) for voice-based Parkinson's disease classification on the Oxford and Sakar UCI cohorts.">
   <meta name="author" content="Wasim Hezam">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://wasimhezam.github.io/research/pd-xai-voice-diagnostics/">
@@ -18,7 +18,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Wasim Hezam — Academic Portfolio">
   <meta property="og:title" content="High-Fidelity Diagnostic Biomarkers or Methodological Artifacts?">
-  <meta property="og:description" content="A leakage-aware, explainability-audited benchmark for voice-based Parkinson's disease classification on the Oxford and Sakar UCI cohorts.">
+  <meta property="og:description" content="A leakage-free, collinearity-aware, and sanity-audited XAI benchmark (v1.1.0) for voice-based Parkinson's disease classification on the Oxford and Sakar UCI cohorts.">
   <meta property="og:url" content="https://wasimhezam.github.io/research/pd-xai-voice-diagnostics/">
   <meta property="og:image" content="https://wasimhezam.github.io/social-card.png">
   <meta property="og:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University.">
@@ -27,7 +27,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="High-Fidelity Diagnostic Biomarkers or Methodological Artifacts?">
-  <meta name="twitter:description" content="A leakage-aware, explainability-audited benchmark for voice-based Parkinson's disease classification.">
+  <meta name="twitter:description" content="A leakage-free, collinearity-aware, and sanity-audited XAI benchmark (v1.1.0) for voice-based Parkinson's disease classification.">
   <meta name="twitter:image" content="https://wasimhezam.github.io/social-card.png">
   <meta name="twitter:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University.">
 </head>
@@ -37,16 +37,17 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="logo" href="/" aria-label="Wasim Hezam — home" rel="noopener noreferrer" target="_blank">
+      <a class="logo" href="/" aria-label="Wasim Hezam — home">
         <img src="/favicon.png?v=3" width="36" height="36" alt="">
         <span class="logo-text">Wasim Hezam</span>
       </a>
       <nav aria-label="Main">
-        <a href="/#about" rel="noopener noreferrer" target="_blank">About</a>
-        <a href="/#research" aria-current="true" rel="noopener noreferrer" target="_blank">Research</a>
-        <a href="/#publications" rel="noopener noreferrer" target="_blank">Publications</a>
-        <a href="/#teaching" rel="noopener noreferrer" target="_blank">Teaching</a>
-        <a href="/#contact" rel="noopener noreferrer" target="_blank">Contact</a>
+        <a href="/#about">About</a>
+        <a href="/#research" aria-current="true">Research</a>
+        <a href="/#publications">Publications</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#teaching">Teaching</a>
+        <a href="/#contact">Contact</a>
       </nav>
       <a class="header-cv" href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV <span aria-hidden="true">↓</span></a>
     </div>
@@ -57,23 +58,24 @@
 
       <header class="container page-hero">
         <p class="breadcrumb">
-          <a href="/" rel="noopener noreferrer" target="_blank">Home</a><span aria-hidden="true">/</span><a href="/#research" rel="noopener noreferrer" target="_blank">Research</a><span aria-hidden="true">/</span>Case study
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/#research">Research</a><span aria-hidden="true">/</span>Case study
         </p>
-        <p class="eyebrow">Research case study</p>
+        <p class="eyebrow">Research case study · v1.1.0</p>
         <h1 class="page-title">High-Fidelity Diagnostic Biomarkers or Methodological Artifacts?</h1>
         <p class="page-subtitle">
-          A leakage-aware, explainability-audited benchmark for voice-based
-          Parkinson's disease classification.
+          A leakage-free, collinearity-aware, and sanity-audited XAI benchmark for
+          voice-based Parkinson's disease classification.
         </p>
         <p class="page-summary">
           When a model reports near-ceiling accuracy on public voice data, how much
           reflects vocal pathology — and how much reflects speaker leakage, pre-split
-          resampling, or unstable explanations? This project turns that question into
-          a reproducible benchmark.
+          resampling, demographic confounding, domain shift, or unstable explanations?
+          This project turns that question into a reproducible, continuously tested benchmark.
         </p>
         <div class="page-actions">
-          <a class="button primary" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">Code &amp; technical report</a>
-          <a class="button" href="/#contact" rel="noopener noreferrer" target="_blank">Contact</a>
+          <a class="button primary" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">Code &amp; repository</a>
+          <a class="button" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.pdf" rel="noopener noreferrer" target="_blank">Technical report (PDF)</a>
+          <a class="button" href="/#contact">Contact</a>
         </div>
         <div class="meta-grid">
           <div class="meta-item">
@@ -90,14 +92,15 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">Status</span>
-            <span class="meta-value">Manuscript in preparation</span>
+            <span class="meta-value">Report v1.1.0 · Manuscript in preparation</span>
           </div>
         </div>
         <ul class="chips" aria-label="Project topics">
           <li>Explainable AI</li>
           <li>Clinical machine learning</li>
           <li>Voice biomarkers</li>
-          <li>Leakage audit</li>
+          <li>Leakage &amp; XAI audit</li>
+          <li>Cross-dataset shift</li>
           <li>Parkinson's disease</li>
         </ul>
       </header>
@@ -111,33 +114,49 @@
             <p>
               Voice recordings are an attractive low-cost biomarker for Parkinson's
               disease, but near-ceiling accuracies on small public cohorts can be
-              inflated by speaker leakage, resampling before splitting, and collinear
-              acoustic features. This project builds a leakage-free,
-              collinearity-aware benchmark on the Oxford and Sakar UCI cohorts and
-              audits SHAP/LIME explanations for cross-fold rank stability, deletion
-              faithfulness, and mutual agreement. The goal is not another high score,
-              but evidence about which scores and explanations can be trusted.
+              inflated by speaker leakage and resampling before splitting, while visual
+              saliency plots can be destabilized by severe acoustic collinearity.
+              Version 1.1.0 of this open benchmark spans 10 predictive seeds, 5
+              validation regimes, 5 model families, and K = 5 XAI audit seeds on the
+              Oxford and Sakar UCI cohorts. Beyond quantifying leakage inflation and
+              calibration drift, it evaluates gender confounder ablation, bidirectional
+              cross-cohort transfer, multi-metric causal faithfulness, Adebayo
+              label-randomization controls, and physiological-family Shapley grouping.
             </p>
           </div>
 
-          <h3>The clinical problem</h3>
+          <h3>The clinical and methodological problem</h3>
           <p>
             Parkinson's disease affects more than 10 million people worldwide, with
-            projections reaching 25.2 million by 2050 (<a href="https://doi.org/10.1136/bmj-2024-080952" rel="noopener noreferrer" target="_blank">Su et al., 2025</a>).
+            projections reaching 25.2 million (95% uncertainty interval 21.7–30.1
+            million) by 2050 (<a href="https://doi.org/10.1136/bmj-2024-080952" rel="noopener noreferrer" target="_blank">Su et al., 2025</a>).
             In Yemen and other low-resource settings, specialist neurological care
             and neuroimaging are scarce. Voice is a low-cost, non-invasive signal
             that can be collected on everyday devices — but clinical adoption
-            requires more than a strong retrospective score. Clinicians need
-            evaluations that reflect deployment, and explanations that are stable
-            and faithful rather than merely plausible.
+            requires more than high retrospective scores.
+          </p>
+          <p>
+            Recent 2026 audits highlight two distinct gaps. On the predictive side,
+            reproducibility studies have shown that recording-level splits across
+            repeated vocalizations leak speaker identity and distort cross-cohort
+            generalization (<a href="https://doi.org/10.1016/j.ibmed.2026.100499" rel="noopener noreferrer" target="_blank">Twala, 2026</a>;
+            <a href="https://doi.org/10.1002/eng2.71113" rel="noopener noreferrer" target="_blank">Twki et al., 2026</a>;
+            <a href="https://doi.org/10.1177/20552076261467837" rel="noopener noreferrer" target="_blank">Ahammad, 2026</a>).
+            On the explainability side, a scoping review of 36 non-invasive PD XAI
+            studies found that nearly half relied on descriptive inspection of
+            plots, only six performed any quantitative assessment, and none formally
+            verified explanation fidelity (<a href="https://doi.org/10.1002/widm.70131" rel="noopener noreferrer" target="_blank">Rettori et al., 2026</a>).
+            This benchmark integrates both sides into a single executable audit.
           </p>
 
-          <h3>The research question</h3>
+          <h3>The research questions</h3>
           <p>
-            When a model reports more than 95% balanced accuracy on public voice
-            data, how much reflects vocal pathology and how much reflects
-            methodological artifacts? Which acoustic features drive predictions, and
-            do SHAP and LIME agree on those features across folds and random seeds?
+            How severely do speaker leakage and pre-split SMOTE distort Balanced
+            Accuracy, ROC-AUC, and Expected Calibration Error (ECE)? Does Sakar
+            accuracy rely on its embedded demographic <code>gender</code> variable or
+            genuine acoustics? Why does cross-cohort transfer fail asymmetrically,
+            and do post-hoc SHAP and LIME explanations survive multi-seed collinearity,
+            high-dimensional feature spaces, and label-randomization sanity controls?
           </p>
         </div>
       </section>
@@ -147,17 +166,20 @@
         <div class="prose">
           <h2>Data and measurement</h2>
           <p>
-            The benchmark uses two public UCI voice cohorts: the Oxford Parkinson's
-            Disease Detection dataset (<a href="https://doi.org/10.24432/C59C74" rel="noopener noreferrer" target="_blank">Little, 2007</a>)
+            The benchmark uses two public UCI voice cohorts enforced via automated
+            SHA-256 checksums before every run: the Oxford Parkinson's Disease
+            Detection dataset (<a href="https://doi.org/10.24432/C59C74" rel="noopener noreferrer" target="_blank">Little, 2007</a>;
+            <a href="https://doi.org/10.1109/TBME.2008.2005954" rel="noopener noreferrer" target="_blank">Little et al., 2009</a>)
             and the Parkinson's Disease Classification dataset
-            (<a href="https://doi.org/10.24432/C5MS4X" rel="noopener noreferrer" target="_blank">Sakar et al., 2018</a>). Both are
-            retrospective, cross-sectional tabular feature extracts rather than raw
-            clinical screening audio. That makes them useful for methodological
-            auditing — and limits claims about clinical readiness.
+            (<a href="https://doi.org/10.24432/C5MS4X" rel="noopener noreferrer" target="_blank">Sakar et al., 2018</a>;
+            <a href="https://doi.org/10.1016/j.asoc.2018.10.022" rel="noopener noreferrer" target="_blank">Sakar et al., 2019</a>).
+            Both are retrospective, cross-sectional tabular feature extracts rather
+            than continuous raw clinical screening audio, which makes them well
+            suited for methodological auditing while bounding clinical claims.
           </p>
         </div>
 
-        <p class="table-caption" id="table-1-caption">Table 1. Public UCI voice cohorts used in the benchmark. Class counts are by participant, not by recording.</p>
+        <p class="table-caption" id="table-1-caption">Table 1. Public UCI voice cohorts used in the benchmark. Class counts are by verified unique participant.</p>
         <div class="table-scroll" tabindex="0">
           <table class="results-table" aria-labelledby="table-1-caption">
             <thead>
@@ -166,7 +188,7 @@
                 <th scope="col">Recordings</th>
                 <th scope="col">Distinct subjects</th>
                 <th scope="col">Classes</th>
-                <th scope="col">Input</th>
+                <th scope="col">Predictors &amp; structure</th>
               </tr>
             </thead>
             <tbody>
@@ -175,14 +197,14 @@
                 <td>195</td>
                 <td>32 subject IDs</td>
                 <td>24 PD / 8 healthy controls</td>
-                <td>22 acoustic features from sustained phonation</td>
+                <td>22 sustained-phonation acoustic features; 24 collinear pairs |ρ| ≥ .90 (14/22 VIF &gt; 10; 10 clusters)</td>
               </tr>
               <tr>
                 <td>Sakar PD</td>
                 <td>756</td>
                 <td>252 subjects</td>
                 <td>188 PD / 64 healthy controls</td>
-                <td>753 features; 3 recordings per subject (MFCC, wavelet, TQWT)</td>
+                <td>753 features (752 acoustic + 1 binary gender); 3 recordings/subject; 4,441 pairs |ρ| ≥ .90 (294 clusters)</td>
               </tr>
             </tbody>
           </table>
@@ -194,10 +216,11 @@
             <p>
               The Oxford <code>parkinsons.names</code> documentation describes 31
               individuals (23 with PD, 8 healthy). Parsing the
-              <code>phon_R01_Sxx</code> participant identifier in the data file
-              yields 32 distinct subject identifiers (24 PD, 8 healthy). The
-              benchmark groups by the participant identifier and documents this
-              discrepancy in the repository's data notes.
+              <code>phon_R01_Sxx</code> participant identifier in
+              <code>parkinsons.data</code> yields 32 distinct subject identifiers
+              (24 PD, 8 healthy), matching the independent audit by
+              <a href="https://doi.org/10.1016/j.ibmed.2026.100499" rel="noopener noreferrer" target="_blank">Twala (2026)</a>.
+              All subject-disjoint splits group strictly on those 32 verified IDs.
             </p>
           </div>
         </div>
@@ -208,17 +231,25 @@
         <div class="prose">
           <h2>Study design</h2>
           <p>
-            The benchmark evaluates 10 random seeds × 5-fold cross-validation across
-            five validation regimes: pre-split SMOTE (simulating double leakage),
-            naive row-level CV (speaker leakage), subject-wise CV, subject-wise CV
-            with in-fold SMOTE, and subject-wise CV with balanced class weights.
-            Five model families span linear, ensemble, kernel, and neural approaches:
-            logistic regression, random forest, histogram gradient boosting, a
-            calibrated RBF-SVM, and a multilayer perceptron. In the leakage-free
-            regimes, automated leakage-guard tests verify zero subject overlap
-            between train and test folds and ensure that scaling and resampling see
-            only training-fold data; the two leakage regimes are retained as
-            controlled negative controls.
+            Predictive experiments run 10 random seeds × 5-fold cross-validation
+            across five validation regimes: pre-split SMOTE (double leakage),
+            naive row-level CV (speaker leakage), subject-wise CV
+            (<code>StratifiedGroupKFold</code>), subject-wise CV with in-fold SMOTE,
+            and subject-wise CV with balanced inverse-frequency weights. Five model
+            families span linear, bagging, boosted, kernel, and neural models:
+            <code>LogReg</code>, <code>RandomForest</code>, <code>HistGB</code>,
+            calibrated <code>SVM_RBF</code>, and early-stopped <code>MLP</code>.
+            Eleven automated <code>pytest</code> leakage and invariant tests verify
+            zero participant overlap and strict training-fold isolation.
+          </p>
+          <p>
+            To test confounder sensitivity and deployment shift, v1.1.0 adds a
+            10-seed Sakar acoustics-only ablation (removing binary
+            <code>gender</code> to leave 752 features) and bidirectional
+            cross-dataset transfer across 16 harmonized descriptors under four
+            scaling modes (<code>train_only</code>, <code>RobustScaler</code>,
+            <code>per_cohort</code>, and <code>quantile</code>) paired with strictly
+            source-side in-fold OOF Youden-<em>J</em> threshold recovery.
           </p>
         </div>
 
@@ -226,7 +257,7 @@
           <div class="figure-scroll" tabindex="0">
             <svg class="diagram" viewBox="0 0 800 230" role="img" aria-labelledby="fig1-title fig1-desc">
               <title id="fig1-title">Study design for the Parkinson's voice XAI benchmark</title>
-              <desc id="fig1-desc">Four stages: public voice cohorts, leakage-aware evaluation, five model families, and a quantitative explanation audit, repeated across 10 seeds and 5 folds.</desc>
+              <desc id="fig1-desc">Four stages: public voice cohorts, leakage-aware evaluation and transfer, five model families, and a multi-seed quantitative explanation and sanity audit.</desc>
               <defs>
                 <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
                   <path d="M0,0 L8,4 L0,8 Z" class="arrowhead"></path>
@@ -237,17 +268,17 @@
               <text class="step" x="34" y="64">01</text>
               <text class="label" x="34" y="88">Public voice</text>
               <text class="label" x="34" y="104">cohorts</text>
-              <text class="sublabel" x="34" y="126">Oxford · 195 recordings</text>
-              <text class="sublabel" x="34" y="142">Sakar · 756 recordings</text>
+              <text class="sublabel" x="34" y="126">Oxford · 195 rec. (32 subj.)</text>
+              <text class="sublabel" x="34" y="142">Sakar · 756 rec. (252 subj.)</text>
 
               <line class="arrow" x1="192" y1="101" x2="210" y2="101"></line>
 
               <rect class="box" x="215" y="42" width="170" height="118" rx="10"></rect>
               <text class="step" x="229" y="64">02</text>
-              <text class="label" x="229" y="88">Leakage-aware</text>
+              <text class="label" x="229" y="88">Leakage &amp; shift</text>
               <text class="label" x="229" y="104">evaluation</text>
-              <text class="sublabel" x="229" y="126">5 validation regimes</text>
-              <text class="sublabel" x="229" y="142">Leakage controls included</text>
+              <text class="sublabel" x="229" y="126">5 regimes · gender ablation</text>
+              <text class="sublabel" x="229" y="142">Oxford ↔ Sakar transfer</text>
 
               <line class="arrow" x1="387" y1="101" x2="405" y2="101"></line>
 
@@ -256,48 +287,47 @@
               <text class="label" x="424" y="88">Five model</text>
               <text class="label" x="424" y="104">families</text>
               <text class="sublabel" x="424" y="126">LogReg · RF · HistGB</text>
-              <text class="sublabel" x="424" y="142">SVM · MLP</text>
+              <text class="sublabel" x="424" y="142">SVM_RBF · MLP + ECE</text>
 
               <line class="arrow" x1="582" y1="101" x2="600" y2="101"></line>
 
               <rect class="box box-accent" x="605" y="42" width="170" height="118" rx="10"></rect>
               <text class="step" x="619" y="64">04</text>
-              <text class="label" x="619" y="88">Explanation</text>
+              <text class="label" x="619" y="88">K=5 XAI &amp; sanity</text>
               <text class="label" x="619" y="104">audit</text>
-              <text class="sublabel" x="619" y="126">SHAP &amp; LIME stability</text>
-              <text class="sublabel" x="619" y="142">Faithfulness · agreement</text>
+              <text class="sublabel" x="619" y="126">Stability · Multi-AOPC</text>
+              <text class="sublabel" x="619" y="142">LIME · Adebayo check</text>
 
-              <text class="sublabel" x="400" y="205" text-anchor="middle">10 random seeds × 5-fold cross-validation · 5 validation regimes</text>
+              <text class="sublabel" x="400" y="205" text-anchor="middle">10 predictive seeds × 5 folds · K = 5 XAI seeds · Holm–Bonferroni paired tests</text>
             </svg>
           </div>
           <figcaption>
-            Figure 1. Study design. In the leakage-free regimes, preprocessing,
-            scaling, and resampling are fitted inside training folds and evaluation
-            is grouped by participant ID; the leakage regimes are included as
-            controlled negative controls. The diagram is conceptual and does not
-            display results.
+            Figure 1. Study design. In leakage-free regimes, scaling, SMOTE, and
+            Youden-<em>J</em> thresholds are fitted strictly inside training folds and
+            splits are grouped by participant ID; leaky regimes serve as controlled
+            negative controls. The diagram is conceptual and does not display results.
           </figcaption>
         </figure>
 
         <div class="prose">
-          <h3>How explanations were audited</h3>
+          <h3>How explanations were audited (K = 5 seeds across all 5 models)</h3>
         </div>
         <div class="evidence-grid">
           <article class="evidence-card">
             <h3>Cross-fold rank stability</h3>
-            <p>Mean pairwise Spearman ρ and Top-k Jaccard overlap of feature rankings across folds and seeds.</p>
+            <p>Mean pairwise Spearman ρ and Top-<em>k</em> Jaccard overlap across 5 folds and K = 5 XAI seeds (42–46).</p>
           </article>
           <article class="evidence-card">
-            <h3>Deletion faithfulness</h3>
-            <p>Probability drop as top-k attributed features are masked, summarized as AOPC excess over random deletion.</p>
+            <h3>Multi-metric causal faithfulness</h3>
+            <p>Mean-mask Deletion, Median-Mask Deletion, Insertion, and Grouped-Family Deletion AOPC excess over 3 random permutations.</p>
           </article>
           <article class="evidence-card">
-            <h3>SHAP–LIME agreement</h3>
-            <p>Instance-level rank correlation and Top-5 overlap between the two attribution families.</p>
+            <h3>SHAP–LIME &amp; Adebayo sanity</h3>
+            <p>Instance-level Kendall τ and Top-5 overlap, plus label-randomization controls deleting randomized SHAP from trained models.</p>
           </article>
           <article class="evidence-card">
             <h3>Collinearity-grouped attribution</h3>
-            <p>Shapley values summed over physiological acoustic families to test whether group-level rankings are stable.</p>
+            <p>Exact Shapley values summed over physiological acoustic families, preserving additivity without model retraining.</p>
           </article>
         </div>
       </section>
@@ -307,39 +337,47 @@
         <div class="prose">
           <h2>What the audit found</h2>
           <p>
-            Results below are from the 10-seed benchmark with Holm-adjusted paired
-            tests. Full tables, paired statistics, and cross-dataset transfer
-            diagnostics are in the repository's technical report.
+            Results below summarize the v1.1.0 10-seed predictive benchmark, 10-seed
+            ablation, cross-dataset transfer, and K = 5 multi-seed XAI audit with
+            Shapiro–Wilk routed paired tests and Holm–Bonferroni adjustment. Full
+            tables are archived in the repository's technical report.
           </p>
         </div>
 
         <div class="stat-grid">
           <div class="stat">
-            <span class="stat-value">+30.61 pp</span>
-            <span class="stat-label">Pre-split SMOTE inflation in balanced accuracy (Oxford, HistGB: 95.2% → 64.6%)</span>
+            <span class="stat-value">+33.17 pp</span>
+            <span class="stat-label">Peak pre-split SMOTE inflation (Oxford RandomForest: 94.7% → 61.5%; HistGB: +30.61 pp, p<sub>Holm</sub> &lt; .001)</span>
           </div>
           <div class="stat">
-            <span class="stat-value">ρ = .915</span>
-            <span class="stat-label">Grouped acoustic-family SHAP stability on Sakar (HistGB), up from ρ = .403 for raw features</span>
+            <span class="stat-value">ρ = .857–.924</span>
+            <span class="stat-label">Grouped acoustic-family SHAP stability across all 5/5 models on Sakar (K = 5, p<sub>Holm</sub> ≤ 2.1 × 10<sup>−5</sup>; HistGB .402 → .891)</span>
           </div>
           <div class="stat">
-            <span class="stat-value">τ = .010–.022</span>
-            <span class="stat-label">SHAP–LIME agreement on 753-feature Sakar; LIME faithfulness also collapses</span>
+            <span class="stat-value">τ = .011–.026</span>
+            <span class="stat-label">SHAP–LIME agreement on 753-feature Sakar; LIME deletion AOPC collapses to +.005–+.026</span>
           </div>
         </div>
 
         <div class="prose">
-          <h3>1. Leakage inflates apparent accuracy</h3>
+          <h3>1. Leakage inflates apparent accuracy and masks miscalibration</h3>
           <p>
-            With histogram gradient boosting, pre-split SMOTE raised balanced
-            accuracy from 64.6% to 95.2% on Oxford (+30.61 pp) and from 75.3% to
-            96.1% on Sakar (+20.85 pp; all Holm-adjusted p &lt; .001). Speaker
-            leakage under naive row-level CV inflated balanced accuracy by up to
-            +21.65 pp on Oxford and +8.71 pp on Sakar. Under strictly leakage-free
-            subject-wise evaluation, balanced accuracy reached only 61.3%–69.1% on
-            Oxford and 70.2%–75.6% on Sakar (77.2% when HistGB predictions were
-            aggregated at the subject level). The high scores were not simply
-            measuring vocal pathology.
+            With <code>HistGB</code>, pre-split SMOTE inflated Balanced Accuracy
+            over in-fold SMOTE from 64.6% to 95.2% on Oxford (+30.61 pp,
+            <em>d<sub>z</sub></em> = 11.24) and from 75.3% to 96.1% on Sakar
+            (+20.85 pp, <em>d<sub>z</sub></em> = 24.09), while
+            <code>RandomForest</code> peaked at +33.17 pp on Oxford (94.7% vs.
+            61.5%; all <em>p</em><sub>Holm</sub> &lt; .001). Speaker leakage under
+            naive row-level CV inflated Balanced Accuracy by +5.59 to +21.65 pp on
+            Oxford (<code>HistGB</code> +21.65 pp) and +3.96 to +8.71 pp on Sakar
+            (<code>HistGB</code> +8.71 pp; all <em>p</em><sub>Holm</sub> ≤ .004).
+            Under strict subject-wise splits, recording-level Balanced Accuracy
+            dropped to 61.3%–69.1% on Oxford (68.1%–71.7% subject-aggregated) and
+            70.2%–75.6% on Sakar (reaching 77.2% Balanced Accuracy and .896 ROC-AUC
+            for sample-weighted <code>HistGB</code> at the subject level). Leakage
+            also obscured severe calibration error: Oxford <code>HistGB</code>
+            appeared calibrated at .027 ECE under pre-split SMOTE (.045 under
+            naive row CV), whereas true subject-wise evaluation yielded .157 ECE.
           </p>
         </div>
 
@@ -348,10 +386,10 @@
             <img src="fig1_leakage_inflation.png" width="1400" height="983" loading="lazy" alt="Grouped bar charts comparing balanced accuracy and ROC-AUC across five validation regimes for the Oxford and Sakar cohorts.">
           </div>
           <figcaption>
-            Figure 2. Validation-regime impact across 10 seeds. Pre-split SMOTE
-            (double leakage) and naive row-level CV inflate balanced accuracy and
-            ROC-AUC relative to subject-isolated evaluation. Source: benchmark
-            technical report.
+            Figure 2. Validation-regime impact across 10 seeds (mean ± SD).
+            Pre-split SMOTE and naive row-level CV inflate Balanced Accuracy and
+            ROC-AUC relative to subject-disjoint baselines. Source: benchmark
+            technical report v1.1.0.
           </figcaption>
         </figure>
 
@@ -359,54 +397,131 @@
           <h3>2. Raw SHAP rankings are unstable under collinearity</h3>
           <p>
             Oxford contains 24 feature pairs with |ρ| ≥ .90 and 14 of 22 features
-            with VIF &gt; 10; Sakar contains 4,441 pairs with |ρ| ≥ .90. Across
-            subject-disjoint folds, raw feature SHAP stability averaged only
-            ρ = .247–.701 on Oxford and ρ = .403–.516 on Sakar. Summing Shapley
-            values over established physiological acoustic families — preserving
-            Shapley additivity — raised stability to ρ = .640–.754 on Oxford
-            (LogReg, RandomForest, SVM_RBF) and ρ = .802–.915 on Sakar (LogReg,
-            RandomForest, HistGB). On Sakar, family-level attribution consistently
-            surfaced TQWT_Wavelet, MFCC_Spectral, and DWT_Wavelet across the
-            audited architectures.
+            with VIF &gt; 10 (peak VIF = 1.51 × 10<sup>7</sup> between
+            <code>Shimmer:APQ3</code> and <code>Shimmer:DDA</code>); Sakar contains
+            4,441 pairs with |ρ| ≥ .90 across 753 predictors. Across K = 5 seeds,
+            raw SHAP fold stability averaged only ρ = .284–.709 on Oxford and
+            ρ = .402–.619 on Sakar, with Top-5 raw feature Jaccard overlap as low
+            as .044 (<code>MLP</code>) and .049 (<code>SVM_RBF</code>). Summing
+            exact Shapley values over physiological acoustic families raised
+            stability significantly on Oxford for <code>LogReg</code> (ρ = .573,
+            <em>p</em><sub>Holm</sub> = .024) and <code>RandomForest</code>
+            (ρ = .705, <em>p</em><sub>Holm</sub> = .008), and across all five
+            architectures on Sakar to ρ = .857–.924 (<em>p</em><sub>Holm</sub> ≤
+            2.1 × 10<sup>−5</sup>, <em>d<sub>z</sub></em> = 11.05–26.11). All
+            five Sakar models unanimously prioritized
+            <code>TQWT_Wavelet</code>, <code>MFCC_Spectral</code>, and
+            <code>DWT_Wavelet</code>, while <code>Nonlinear_F0_Spread</code> led
+            four of five models on Oxford.
           </p>
         </div>
 
         <figure class="figure">
           <div class="figure-frame" tabindex="0">
-            <img src="fig3_xai_stability_comparison.png" width="1400" height="608" loading="lazy" alt="Bar charts of cross-fold SHAP rank stability for raw features, correlated clusters, and acoustic families on Oxford and Sakar.">
+            <img src="fig3_xai_stability_comparison.png" width="1400" height="597" loading="lazy" alt="Bar charts of multi-seed cross-fold SHAP rank stability across all five models for raw features, correlated clusters, and acoustic families on Oxford and Sakar.">
           </div>
           <figcaption>
-            Figure 3. Cross-fold SHAP rank stability (mean pairwise Spearman ρ).
-            Aggregating attributions to physiological acoustic families improves
-            stability, most visibly on the 753-feature Sakar cohort. Source:
-            benchmark technical report.
+            Figure 3. Multi-seed (K = 5, mean ± SD) cross-fold SHAP rank stability
+            (Spearman ρ) across all five architectures. Grouping attributions into
+            physiological acoustic families stabilizes Sakar rankings to
+            ρ = .857–.924 across all models. Source: benchmark technical report v1.1.0.
           </figcaption>
         </figure>
 
         <div class="prose">
-          <h3>3. LIME breaks down in high-dimensional acoustic space</h3>
+          <h3>3. High-dimensional LIME collapses, while sanity checks flag neural invariance</h3>
           <p>
-            On the 22-feature Oxford cohort, LIME showed moderate agreement with
-            SHAP (τ = .275–.434; 49%–70% Top-5 overlap) and positive deletion
-            faithfulness (AOPC excess +.060 to +.285). On 753-feature Sakar, LIME
-            collapsed to near-random faithfulness (AOPC excess +.0036 to +.0360)
-            and near-zero agreement with SHAP (τ = .010–.022; 2.7%–17.8% overlap).
-            SHAP remained substantially more faithful on Sakar — for example,
-            logistic regression reached AOPC excess +.3750 — but its raw feature
-            rankings were still unstable until attributions were grouped by
-            acoustic family.
+            On 22-feature Oxford, LIME showed moderate agreement with SHAP
+            (τ = .337–.424; 57.7%–69.1% Top-5 overlap) and positive deletion
+            faithfulness (AOPC excess +.065 to +.274). On 753-feature Sakar,
+            LIME collapsed to near-random faithfulness (Deletion AOPC +.005 to
+            +.026; Insertion +.008 to +.026) and near-zero concordance with SHAP
+            (τ = .011–.026; 1.9%–17.0% overlap). By contrast, SHAP stayed
+            consistently above random perturbation baselines on Sakar across
+            Mean-Mask Deletion (+.034 to +.370, <code>LogReg</code> +.370),
+            Median-Mask Deletion (+.029 to +.391), Insertion (+.031 to +.204),
+            and Grouped Family Deletion (+.091 to +.274).
+          </p>
+          <p>
+            Adebayo label-randomization controls separated genuine target
+            sensitivity from structural artifacts. On Sakar, deleting
+            randomized-label SHAP rankings from trained models collapsed excess
+            AOPC to zero or negative across <code>LogReg</code> (+.424 → −.0001),
+            <code>HistGB</code> (+.155 → −.0026), <code>RandomForest</code>
+            (+.041 → −.0002), and <code>SVM_RBF</code> (+.047 → −.0155), with
+            <code>MLP</code> falling from +.073 to +.040. On 32-subject Oxford,
+            however, early-stopped <code>MLP</code> retained nearly identical
+            deletion drops (+.098 vs. +.100) and global rank ordering (ρ = .957)
+            under randomized labels, warning that small-sample neural saliency
+            can reflect input-variance structure rather than disease labels.
           </p>
         </div>
 
         <figure class="figure">
           <div class="figure-frame" tabindex="0">
-            <img src="fig4_faithfulness_deletion_aopc.png" width="1400" height="529" loading="lazy" alt="Deletion faithfulness curves for SHAP and LIME across top-k attributed features for Oxford and Sakar.">
+            <img src="fig4_faithfulness_deletion_aopc.png" width="1400" height="528" loading="lazy" alt="Deletion faithfulness curves for SHAP across five models and LIME across top-k attributed features for Oxford and Sakar.">
           </div>
           <figcaption>
-            Figure 4. Deletion faithfulness: mean probability drop as the top-k
-            attributed features are masked to the training mean. Higher is more
-            faithful; the dotted line is random deletion. LIME collapses on
-            high-dimensional Sakar. Source: benchmark technical report.
+            Figure 4. Stepwise Deletion faithfulness across top-10 attributed
+            features masked to the training mean (0.0), compared against the
+            random deletion baseline. LIME collapses near the random baseline on
+            753-feature Sakar. Source: benchmark technical report v1.1.0.
+          </figcaption>
+        </figure>
+
+        <div class="prose">
+          <h3>4. Gender confounding vs. cross-cohort domain shift</h3>
+          <p>
+            Removing Sakar's binary <code>gender</code> predictor (752 pure
+            acoustic features vs. 753) left subject-level discrimination virtually
+            unchanged across all five models (<code>HistGB</code> 74.8% vs. 74.7%
+            Balanced Accuracy, .895 ROC-AUC; <code>MLP</code> rose slightly from
+            72.8% to 74.4%), ruling out demographic sex-ratio shortcuts.
+          </p>
+          <p>
+            Bidirectional transfer across the 16 harmonized descriptors exposed
+            sharp asymmetry driven by distribution shift. From Oxford → Sakar,
+            <code>RandomForest</code> (.721) and <code>HistGB</code> (.705) retained
+            moderate subject ROC-AUC under strict train-only scaling, yet fixed
+            0.50 cutoffs collapsed to 100.0% sensitivity and 0.0% specificity
+            because Pitch Period Entropy (<code>PPE</code>) shifts by SMD = +3.97
+            (Oxford median 0.194 vs. Sakar 0.810), alongside opposing
+            <code>Shimmer</code> (+1.13) and <code>Jitter_pct</code> (−1.01)
+            offsets. Neither <code>RobustScaler</code> nor source-only OOF
+            Youden-<em>J</em> rescued Oxford → Sakar operating points (54.0%
+            max Balanced Accuracy), whereas transductive target scaling partially
+            restored balance (<code>MLP quantile</code> 61.8% Youden Balanced
+            Accuracy). In the larger-to-smaller direction (Sakar → Oxford),
+            <code>LogReg</code> reached .802 strict train-only ROC-AUC
+            (ECE = .092), and in-fold OOF Youden-<em>J</em> calibration lifted
+            <code>LogReg</code> subject Balanced Accuracy from 62.5% to 75.0%
+            (<code>MLP</code> reached .875 ROC-AUC under quantile scaling).
+          </p>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-frame" tabindex="0">
+            <img src="fig5_cross_dataset_shift.png" width="1600" height="482" loading="lazy" alt="Three-panel figure showing bidirectional cross-dataset subject ROC-AUC, Youden-J threshold recovery, and standardized mean differences between Sakar and Oxford.">
+          </div>
+          <figcaption>
+            Figure 5. Cross-dataset transfer across 16 aligned features: (A)
+            subject ROC-AUC across scaling regimes, (B) default 0.50 vs. in-fold
+            OOF Youden-<em>J</em> cutoff recovery, and (C) inter-cohort feature
+            shift (Sakar − Oxford SMD, led by <code>PPE</code> = +3.97). Source:
+            benchmark technical report v1.1.0.
+          </figcaption>
+        </figure>
+
+        <figure class="figure">
+          <div class="figure-frame" tabindex="0">
+            <img src="fig6_faithfulness_sanity_and_gender.png" width="1600" height="479" loading="lazy" alt="Three-panel figure showing multi-metric Deletion, Insertion, and Grouped Family AOPC, Adebayo label-randomization sanity checks, and Sakar 753-vs-752 gender ablation.">
+          </div>
+          <figcaption>
+            Figure 6. (A) Five-model mean excess AOPC across Deletion, Insertion,
+            and Grouped Family Deletion; (B) Adebayo label-randomization sanity
+            check comparing trained vs. randomized-label SHAP; (C) Sakar 10-seed
+            confounder ablation with and without <code>gender</code>. Source:
+            benchmark technical report v1.1.0.
           </figcaption>
         </figure>
       </section>
@@ -416,13 +531,13 @@
         <div class="prose">
           <h2>Audit protocol and practical guidance</h2>
           <p>
-            The benchmark treats evaluation design and explanation validation as
-            part of the scientific claim. The audit pairs each known failure mode
-            with a concrete control.
+            The benchmark treats evaluation design, shift diagnostics, and
+            explanation validation as integral parts of the scientific claim.
+            Table 2 pairs each observed failure mode with its tested control.
           </p>
         </div>
 
-        <p class="table-caption" id="table-2-caption">Table 2. Validity risks addressed by the benchmark.</p>
+        <p class="table-caption" id="table-2-caption">Table 2. Validity risks and controls verified in the benchmark.</p>
         <div class="table-scroll" tabindex="0">
           <table class="results-table" aria-labelledby="table-2-caption">
             <thead>
@@ -435,23 +550,33 @@
             <tbody>
               <tr>
                 <td>Speaker overlap across folds</td>
-                <td>Up to +21.65 pp (Oxford) and +8.71 pp (Sakar) balanced-accuracy inflation</td>
-                <td>Participant-grouped splits with automated zero-overlap tests</td>
+                <td>Up to +21.65 pp (Oxford) and +8.71 pp (Sakar) Balanced Accuracy inflation</td>
+                <td>Participant-grouped splits (<code>StratifiedGroupKFold</code>) with automated zero-overlap tests</td>
               </tr>
               <tr>
                 <td>Resampling before splitting</td>
-                <td>Up to +30.61 pp (Oxford) and +20.85 pp (Sakar) inflation</td>
-                <td>Scaling and SMOTE fitted inside training folds only</td>
+                <td>Up to +33.17 pp (Oxford RF) and +30.61 pp (Oxford HistGB) inflation; masks .157 ECE</td>
+                <td>Scaling, SMOTE, and Youden-<em>J</em> calibration confined strictly inside training folds</td>
               </tr>
               <tr>
                 <td>Collinear acoustic features</td>
-                <td>Raw SHAP fold stability as low as ρ = .247; 14/22 Oxford features with VIF &gt; 10</td>
-                <td>Collinearity-grouped Shapley attribution and family-level reporting</td>
+                <td>Raw SHAP fold stability as low as ρ = .284 (Oxford) / .402 (Sakar); 14/22 VIF &gt; 10</td>
+                <td>Collinearity-grouped Shapley attribution across physiological vocal families</td>
               </tr>
               <tr>
                 <td>High-dimensional local explanations</td>
-                <td>LIME near-random on Sakar (τ = .010–.022; AOPC excess +.0036–+.0360)</td>
-                <td>Quantitative agreement and faithfulness audits; report failure modes</td>
+                <td>LIME collapses on Sakar (τ = .011–.026; Deletion AOPC +.005–+.026)</td>
+                <td>Multi-seed Deletion, Median-Mask, Insertion, and Grouped AOPC audits</td>
+              </tr>
+              <tr>
+                <td>Unverified neural saliency</td>
+                <td>Oxford <code>MLP</code> preserves ρ = .957 and +.100 AOPC under randomized labels</td>
+                <td>Mandatory Adebayo label-randomization sanity controls before interpretation</td>
+              </tr>
+              <tr>
+                <td>Cross-cohort feature shift</td>
+                <td><code>PPE</code> SMD = +3.97 causes 0.0% specificity at 0.50 cutoff (Oxford → Sakar)</td>
+                <td>Explicit feature-scale harmonization audit and target-site threshold calibration</td>
               </tr>
             </tbody>
           </table>
@@ -459,15 +584,13 @@
 
         <div class="prose">
           <p>
-            The pre-split SMOTE and naive row-level CV regimes intentionally violate
-            these controls to quantify inflation. For future medical voice AI studies,
-            the working checklist is:
-            partition repeated-measures recordings by participant ID; keep scaling
-            and resampling strictly inside training folds; report balanced accuracy,
-            specificity, MCC, and Brier score alongside ROC-AUC, aggregated at the
-            participant level; and report group-level explanation stability rather
-            than claiming individual correlated jitter or shimmer features as
-            clinical discoveries.
+            For future clinical voice AI studies, the working checklist is:
+            partition repeated recordings by verified participant ID; isolate
+            scaling, SMOTE, and threshold selection inside training folds; report
+            Balanced Accuracy, Specificity, MCC, Brier Score, and ECE aggregated
+            per participant; aggregate correlated SHAP values into physiological
+            vocal families; and verify explanations with multi-metric faithfulness
+            and label-randomization sanity controls.
           </p>
         </div>
       </section>
@@ -479,42 +602,49 @@
           <ul class="limitations-list">
             <li>
               <strong>Small, retrospective cohorts.</strong> Oxford contains 32
-              subject IDs, including 8 healthy controls, which creates wide
-              fold-to-fold variance. Both datasets are cross-sectional feature
-              extracts, not prospective clinical audio.
+              unique subject IDs (only 8 healthy controls), creating wide
+              fold-to-fold variance (1–2 controls per fold) and lower statistical
+              power in K = 5 paired tests than 252-subject Sakar. Both datasets are
+              cross-sectional summary tables rather than continuous conversational
+              audio or prospective clinical data.
             </li>
             <li>
-              <strong>Faithfulness assumptions.</strong> Deletion faithfulness masks
-              features to the training mean, evaluating marginal feature removal
+              <strong>Marginal perturbation baseline.</strong> Deletion and
+              Insertion AOPC protocols mask features to standardized training-mean
+              (0.0) or training-median values, measuring marginal feature sensitivity
               rather than conditional in-manifold imputation.
             </li>
             <li>
               <strong>Not yet peer reviewed.</strong> The poster was presented at
-              4SRIC 2026; the manuscript is in preparation. Results should be read
-              as a reproducible benchmark and methodological audit, not as clinical
-              validation.
+              4SRIC 2026 and the technical report is v1.1.0; a manuscript is in
+              preparation. Results should be read as an open reproducible benchmark
+              and methodological audit rather than clinical validation.
             </li>
           </ul>
           <p>
-            Next steps include external validation, extending the protocol to
-            longitudinal PPMI data, and testing calibration and privacy-preserving
-            deployment in low-resource care settings.
+            Next steps include external validation and longitudinal modeling on
+            the Parkinson's Progression Markers Initiative (PPMI) via LONI/IDA,
+            extending evaluation to raw speech waveforms, and testing
+            privacy-preserving deployment in low-resource clinics.
           </p>
         </div>
       </section>
 
-      <!-- ============ OUTPUTS ============ -->
+      <!-- ============ OUTPUTS & REFERENCES ============ -->
       <section class="container section" id="cite">
         <div class="prose">
           <h2>Outputs, code, and citation</h2>
           <p>
-            The public repository contains the benchmark code, configuration,
-            leakage-guard tests, figures, and the full technical report. The 4SRIC
-            poster is available on request.
+            The public repository (<code>v1.1.0</code>, MIT License) contains the
+            benchmark code, SHA-256 dataset verifiers, 11 automated CI tests,
+            executed walkthrough notebook, statistical tables, and editable
+            DOCX/PDF/Markdown technical report. The 4SRIC poster is available on
+            request.
           </p>
           <div class="page-actions">
             <a class="button primary" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">GitHub repository</a>
-            <a class="button" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.md" rel="noopener noreferrer" target="_blank">Technical report</a>
+            <a class="button" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.pdf" rel="noopener noreferrer" target="_blank">Technical report (PDF)</a>
+            <a class="button" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.md" rel="noopener noreferrer" target="_blank">Technical report (MD)</a>
             <a class="button" href="mailto:wasimhezam@gmail.com?subject=4SRIC%20poster%20request">Request poster</a>
           </div>
 
@@ -531,21 +661,38 @@
 }</code></pre>
           </details>
 
-          <h3>Cite the software</h3>
+          <h3>Cite the software (v1.1.0)</h3>
           <details class="cite-details">
             <summary>BibTeX</summary>
             <pre><code>@misc{hezam2026pdxai,
   author       = {Hezam, Wasim},
-  title        = {pd\_xai\_voice\_diagnostics: Leakage-Free and Collinearity-Aware XAI Benchmark for Voice-Based Parkinson's Diagnostics},
+  title        = {Leakage-Free and Collinearity-Aware Explainable Artificial Intelligence for Voice-Based Parkinson's Disease Diagnostics},
   year         = {2026},
   howpublished = {GitHub repository},
+  note         = {Version 1.1.0, MIT License},
   url          = {https://github.com/wasimhezam/pd_xai_voice_diagnostics}
 }</code></pre>
           </details>
 
+          <h2>References</h2>
+          <ul class="limitations-list">
+            <li>Adebayo, J., Gilmer, J., Muelly, M., Goodfellow, I., Hardt, M., &amp; Kim, B. (2018). Sanity checks for saliency maps. <em>NeurIPS</em>. <a href="https://doi.org/10.48550/arXiv.1810.03292" rel="noopener noreferrer" target="_blank">doi:10.48550/arXiv.1810.03292</a></li>
+            <li>Ahammad, I. (2026). Generalization over accuracy: A cross-dataset, explainable, and federated learning framework for Parkinson's disease detection. <em>DIGITAL HEALTH</em>, 12. <a href="https://doi.org/10.1177/20552076261467837" rel="noopener noreferrer" target="_blank">doi:10.1177/20552076261467837</a></li>
+            <li>Little, M. A. (2007). <em>Parkinsons</em> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C59C74" rel="noopener noreferrer" target="_blank">doi:10.24432/C59C74</a></li>
+            <li>Little, M. A., McSharry, P. E., Hunter, E. J., Spielman, J., &amp; Ramig, L. O. (2009). Suitability of dysphonia measurements for telemonitoring of Parkinson's disease. <em>IEEE Trans. Biomed. Eng.</em>, 56(4), 1015–1022. <a href="https://doi.org/10.1109/TBME.2008.2005954" rel="noopener noreferrer" target="_blank">doi:10.1109/TBME.2008.2005954</a></li>
+            <li>Lundberg, S. M., &amp; Lee, S.-I. (2017). A unified approach to interpreting model predictions. <em>NeurIPS</em>, 30. <a href="https://doi.org/10.48550/arXiv.1705.07874" rel="noopener noreferrer" target="_blank">doi:10.48550/arXiv.1705.07874</a></li>
+            <li>Rettori, L., Rovini, E., Fujita, H., &amp; Cavallo, F. (2026). Explainable Artificial Intelligence for Clinical Trust in Parkinson's Disease: A Scoping Review on Non-Invasive Digital Biomarkers. <em>WIREs Data Mining Knowl. Discov.</em>, 16, e70131. <a href="https://doi.org/10.1002/widm.70131" rel="noopener noreferrer" target="_blank">doi:10.1002/widm.70131</a></li>
+            <li>Ribeiro, M. T., Singh, S., &amp; Guestrin, C. (2016). "Why should I trust you?": Explaining the predictions of any classifier. <em>ACM SIGKDD</em>, 1135–1144. <a href="https://doi.org/10.1145/2939672.2939778" rel="noopener noreferrer" target="_blank">doi:10.1145/2939672.2939778</a></li>
+            <li>Sakar, C. O., et al. (2018). <em>Parkinson's Disease Classification</em> [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5MS4X" rel="noopener noreferrer" target="_blank">doi:10.24432/C5MS4X</a></li>
+            <li>Sakar, C. O., et al. (2019). A comparative analysis of speech signal processing algorithms for Parkinson's disease classification and the use of the tunable Q-factor wavelet transform. <em>Applied Soft Computing</em>, 74, 255–263. <a href="https://doi.org/10.1016/j.asoc.2018.10.022" rel="noopener noreferrer" target="_blank">doi:10.1016/j.asoc.2018.10.022</a></li>
+            <li>Su, D., et al. (2025). Projections for prevalence of Parkinson's disease and its driving factors in 195 countries and territories to 2050. <em>BMJ</em>, 388, e080952. <a href="https://doi.org/10.1136/bmj-2024-080952" rel="noopener noreferrer" target="_blank">doi:10.1136/bmj-2024-080952</a></li>
+            <li>Twala, B. (2026). Evaluation design, class imbalance, and cross-dataset generalisation in voice-based Parkinson's disease detection: A reproducibility report. <em>Intelligence-Based Medicine</em>, 16, 100499. <a href="https://doi.org/10.1016/j.ibmed.2026.100499" rel="noopener noreferrer" target="_blank">doi:10.1016/j.ibmed.2026.100499</a></li>
+            <li>Twki, S. M., Fahim, M. R. I., &amp; Masum, H. M. (2026). A Leakage-Aware Comparative Evaluation of Machine Learning Models for Voice-Based Parkinson's Disease Screening, With External Validation on an Independent Cohort. <em>Engineering Reports</em>, 8, e71113. <a href="https://doi.org/10.1002/eng2.71113" rel="noopener noreferrer" target="_blank">doi:10.1002/eng2.71113</a></li>
+          </ul>
+
           <p>
             Manuscript citation details will be added upon submission.
-            <a class="text-link" href="/#publications" rel="noopener noreferrer" target="_blank">← Back to publications</a>
+            <a class="text-link" href="/#publications">← Back to publications</a>
           </p>
         </div>
       </section>
@@ -557,9 +704,9 @@
     <div class="container footer-inner">
       <p>© 2026 Wasim Hezam · Last updated December 2026</p>
       <div class="footer-links">
-        <a href="/research-statement.html" rel="noopener noreferrer" target="_blank">Research statement</a>
+        <a href="/research-statement.html">Research statement</a>
         <a href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV</a>
-        <a href="/" rel="noopener noreferrer" target="_blank">Portfolio</a>
+        <a href="/">Portfolio</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>

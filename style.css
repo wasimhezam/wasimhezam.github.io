@@ -142,7 +142,7 @@ nav {
   display: flex;
   justify-self: end;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 nav a {
@@ -374,6 +374,9 @@ h1 {
 }
 
 /* Keep metadata, navigation, and interface labels left-aligned */
+.section-intro,
+.page-summary,
+.card p,
 .eyebrow,
 .role,
 .affiliation,

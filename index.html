@@ -67,8 +67,10 @@
       "Explainable Artificial Intelligence",
       "Clinical machine learning",
       "Voice biomarkers",
+      "12-lead ECG deep learning",
       "Parkinson's disease",
       "Leakage-free evaluation",
+      "Cross-hospital domain generalization",
       "Health data governance",
       "Software architecture"
     ],
@@ -93,6 +95,7 @@
         <a href="#about">About</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
+        <a href="#projects">Projects</a>
         <a href="#teaching">Teaching</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -123,7 +126,7 @@
           <li><a href="https://github.com/wasimhezam" rel="me noopener noreferrer" target="_blank">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/wasimhezam" rel="me noopener noreferrer" target="_blank">LinkedIn</a></li>
           <li><a href="mailto:wasimhezam@gmail.com">Email</a></li>
-          <li><a href="/research-statement.html" rel="noopener noreferrer" target="_blank">Research statement</a></li>
+          <li><a href="/research-statement.html">Research statement</a></li>
         </ul>
       </div>
       <img class="avatar" src="/headshot.jpg" width="400" height="400" alt="Portrait of Wasim Hezam" decoding="async">
@@ -175,26 +178,25 @@
       </p>
       <p>
         I work at the intersection of explainable AI, clinical machine learning, and
-        reliable software systems. My current work audits voice-based Parkinson's
-        disease models for speaker leakage, pre-split resampling, and collinear
-        acoustic features, then tests whether SHAP and LIME explanations remain
-        stable, faithful, and consistent across folds and seeds. The findings are
-        sobering: some of the highest reported scores shrink substantially under
-        subject-isolated evaluation, and raw feature rankings can be unstable even
-        when predictions look strong. That is why I treat evaluation design and
-        explanation validation as part of the scientific claim, not as afterthoughts.
+        reliable software systems. My v1.1.0 Parkinson's voice benchmark audits
+        speaker leakage, pre-split resampling, calibration drift, gender
+        confounding, cross-cohort domain shift, and whether SHAP and LIME
+        explanations survive collinearity and label-randomization sanity controls.
+        I have also completed a multi-hospital 12-lead ECG pilot across 32,445
+        patient recordings from Germany and China, testing whether deep cardiac
+        classifiers rely on true waveform morphology or hospital shortcuts.
       </p>
       <ul class="vision-list">
-        <li><strong>Evaluation that reflects deployment.</strong> Subject-isolated validation, leakage audits, calibration, and participant-level reporting for clinical voice AI.</li>
-        <li><strong>Explanations that survive scrutiny.</strong> Stability, faithfulness, and cross-explainer agreement as first-class metrics, with grouped attributions for collinear biomarkers.</li>
+        <li><strong>Evaluation that reflects deployment.</strong> Subject-isolated validation, leakage audits, calibration (ECE), and participant-level reporting across retrospective and cross-hospital cohorts.</li>
+        <li><strong>Explanations that survive scrutiny.</strong> Multi-seed stability, multi-metric faithfulness, Adebayo randomization sanity checks, and grouped attributions for collinear biomarkers.</li>
         <li><strong>Systems that can be trusted in low-resource care.</strong> Privacy-preserving, auditable pipelines that respect data governance and can run on modest hardware.</li>
       </ul>
       <p>
         In funded postgraduate research, I want to extend this agenda from retrospective benchmarks to
         longitudinal and prospective clinical data, including the Parkinson's
-        Progression Markers Initiative (PPMI), and to build evaluation methods that
-        generalize across cohorts and care settings.
-        <a class="text-link" href="/research-statement.html" rel="noopener noreferrer" target="_blank">Read the full research statement →</a>
+        Progression Markers Initiative (PPMI) and multi-center ECG cohorts, and to
+        build evaluation methods that generalize across cohorts and care settings.
+        <a class="text-link" href="/research-statement.html">Read the full research statement →</a>
       </p>
     </section>
 
@@ -219,12 +221,12 @@
         </article>
         <article class="card">
           <p class="card-kicker">Area 02</p>
-          <h3>Clinical ML &amp; Voice Biomarkers</h3>
+          <h3>Clinical ML &amp; Physiological Biosignals</h3>
           <p>
-            I study voice-based Parkinson's disease diagnostics using
-            sustained-phonation acoustic features, comparing linear, ensemble,
-            kernel, and neural models under subject-isolated, leakage-free
-            evaluation on the Oxford and Sakar UCI cohorts.
+            I study voice-based Parkinson's diagnostics on the Oxford and Sakar UCI
+            cohorts and bidirectional cross-hospital 12-lead ECG classification
+            across Germany's PTB-XL and China's Chapman-Shaoxing, auditing domain
+            shift, calibration drift, and shortcut reliance.
           </p>
         </article>
         <article class="card">
@@ -267,8 +269,9 @@
           </p>
           <p class="pub-venue">Manuscript in preparation · 2026 · Not yet peer reviewed</p>
           <p class="pub-links">
-            <span class="status-pill">In preparation</span>
-            <a href="/research/pd-xai-voice-diagnostics/" rel="noopener noreferrer" target="_blank">Case study &amp; results</a>
+            <span class="status-pill">In preparation · v1.1.0</span>
+            <a href="/research/pd-xai-voice-diagnostics/">Case study &amp; results</a>
+            <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.pdf" rel="noopener noreferrer" target="_blank">Technical report (PDF)</a>
             <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">Code</a>
           </p>
         </li>
@@ -288,7 +291,7 @@
           </p>
           <p class="pub-links">
             <span class="status-pill">Conference poster</span>
-            <a href="/research/pd-xai-voice-diagnostics/" rel="noopener noreferrer" target="_blank">Abstract, results &amp; figures</a>
+            <a href="/research/pd-xai-voice-diagnostics/">Abstract, results &amp; figures</a>
             <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">Code</a>
             <a href="mailto:wasimhezam@gmail.com?subject=4SRIC%20poster%20request">Poster on request</a>
           </p>
@@ -312,17 +315,33 @@
       <h2>Projects</h2>
       <div class="grid">
         <article class="card">
-          <p class="card-kicker">Research code</p>
+          <p class="card-kicker">Research code · v1.1.0</p>
           <h3>pd_xai_voice_diagnostics</h3>
           <p>
-            A leakage-free, collinearity-aware explainable AI benchmark for
-            voice-based Parkinson's disease diagnostics on the Oxford and Sakar
-            UCI cohorts — auditing speaker leakage, pre-split SMOTE inflation, and
-            SHAP/LIME stability across 10 seeds × 5 folds.
+            A leakage-free, collinearity-aware XAI benchmark on the Oxford and
+            Sakar UCI cohorts — spanning 10 predictive seeds, K = 5 XAI audit
+            seeds, calibration ECE, gender ablation, cross-dataset transfer,
+            Adebayo randomization sanity checks, and 11/11 CI tests.
           </p>
           <div class="card-links">
-            <a href="/research/pd-xai-voice-diagnostics/" rel="noopener noreferrer" target="_blank">Read case study →</a>
-            <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">Code on GitHub →</a>
+            <a href="/research/pd-xai-voice-diagnostics/">Read case study →</a>
+            <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.pdf" rel="noopener noreferrer" target="_blank">Report (PDF) →</a>
+            <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">Code →</a>
+          </div>
+        </article>
+        <article class="card">
+          <p class="card-kicker">Postgraduate research · Pilot complete</p>
+          <h3>Cross-Hospital 12-Lead ECG XAI</h3>
+          <p>
+            A bidirectional Germany (PTB-XL, N = 21,799) ↔ China
+            (Chapman-Shaoxing, N = 10,646) postgraduate research pilot (K = 3 seeds, 12/12 tests)
+            auditing cardiac wave localization vs. site shortcuts. Signal
+            harmonization cuts silent baseline attribution by 33%–51%
+            (p<sub>Holm</sub> ≤ .0021), yet latent site encoding persists and
+            weight randomization motivates baseline-corrected ΔWER.
+          </p>
+          <div class="card-links">
+            <a href="mailto:wasimhezam@gmail.com?subject=ECG%20XAI%20Postgraduate%20Proposal%20Summary">Proposal summary on request →</a>
           </div>
         </article>
         <article class="card">
@@ -366,7 +385,7 @@
         <article class="timeline-item">
           <p class="timeline-date">Jan 2022 — Sep 2022</p>
           <div>
-            <h3>Diploma in Publicity &amp; Graphic Design</h3>
+            <h3>Diploma in Graphic Design &amp; Visual Communication</h3>
             <p class="timeline-org">Arab Media Center Academy · Ta'izz, Yemen</p>
             <p class="timeline-desc">
               Grade: 91% · Visual communication, UI/UX foundations, and Adobe
@@ -408,18 +427,29 @@
             <ul class="timeline-list">
               <li>Engineered an end-to-end clinical machine learning framework comparing linear, ensemble, kernel, and neural classifiers on sustained-phonation acoustic biomarkers.</li>
               <li>Audited data-leakage risks and acoustic biomarker stability, implementing strict subject-isolated evaluation to distinguish genuine vocal pathology markers from preprocessing artifacts.</li>
-              <li>Integrated SHAP and LIME feature attribution for global and instance-level explanations; open-source code available in <em>pd_xai_voice_diagnostics</em>.</li>
+              <li>Integrated SHAP and LIME audits (K = 5 seeds), multi-metric AOPC faithfulness, Adebayo sanity checks, gender ablation, and bidirectional cross-cohort transfer in <em>pd_xai_voice_diagnostics</em> (v1.1.0).</li>
               <li>Presented the work as a poster at the 4th Student Research &amp; Innovation Conference (4SRIC 2026), Project ID 4SRIC-0033.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-date">Dec 2026 — present</p>
+          <div>
+            <h3>Lead Researcher — Cross-Hospital 12-Lead ECG XAI Pilot</h3>
+            <p class="timeline-org">Postgraduate Research Proposal &amp; Pilot · Independent Research</p>
+            <ul class="timeline-list">
+              <li>Completed a 3-seed cross-continent external validation pilot across PTB-XL (N = 21,799 ECGs, Germany) and Chapman-Shaoxing (N = 10,646 patients, China) over six harmonized rhythm and conduction targets (12/12 automated tests passing).</li>
+              <li>Resolved a 1,000× voltage-scale mismatch and R-peak heart-rate alignment (r = 0.969), reduced silent baseline attribution by 33%–51% via signal harmonization, and established weight-randomization checks motivating baseline-corrected wave enrichment (ΔWER).</li>
             </ul>
           </div>
         </article>
         <article class="timeline-item">
           <p class="timeline-date">2026 — present</p>
           <div>
-            <h3>Principal Investigator Account — PPMI Longitudinal Data Study</h3>
+            <h3>Independent Researcher — PPMI Longitudinal Data Study (Approved LONI/IDA Investigator)</h3>
             <p class="timeline-org">LONI / Image and Data Archive (IDA) · Independent Research</p>
             <ul class="timeline-list">
-              <li>Approved Principal Investigator on the LONI/IDA portal for Parkinson's Progression Markers Initiative (PPMI) multimodal datasets.</li>
+              <li>Approved investigator on the LONI/IDA portal for Parkinson's Progression Markers Initiative (PPMI) multimodal datasets.</li>
               <li>Finalizing a structured longitudinal analysis protocol prior to empirical model execution.</li>
             </ul>
           </div>
@@ -508,10 +538,10 @@
         <article class="timeline-item">
           <p class="timeline-date">Aug 2025</p>
           <div>
-            <h3>UN Volunteer (Digital Communications &amp; Advocacy)</h3>
+            <h3>UN Online Volunteer — Digital Communications &amp; Advocacy (UN 80th Anniversary)</h3>
             <p class="timeline-org">United Nations Volunteers (UNV) · Remote</p>
             <ul class="timeline-list">
-              <li>Disseminated verified United Nations development and educational initiatives across dedicated professional networks.</li>
+              <li>Supported the United Nations 80th Anniversary (UN80) digital communications and advocacy campaign by disseminating verified UN development and educational initiatives across professional networks.</li>
             </ul>
           </div>
         </article>
@@ -528,7 +558,7 @@
             <h3>Assistant Lecturer &amp; Research Lead</h3>
             <p class="timeline-org">Faculty of Applied Sciences, Taiz University · Ta'izz, Yemen</p>
             <ul class="timeline-list">
-              <li>Deliver hands-on laboratory lectures and practical coding sessions in Machine Learning, Operating Systems, Digital Image Processing, and Introduction to Cryptography, using Python, Scikit-learn, NumPy, Matplotlib, and OpenCV.</li>
+              <li>Deliver hands-on laboratory lectures and practical coding sessions in Machine Learning, Operating Systems, Digital Image Processing (<a href="https://github.com/wasimhezam/dip-python-lab" rel="noopener noreferrer" target="_blank">dip-python-lab</a>), and Introduction to Cryptography, using Python, Scikit-learn, NumPy, Matplotlib, and OpenCV.</li>
               <li>Authored a formal departmental proposal (April 2026) to modernize Computer Science undergraduate study plans, integrating contemporary machine learning workflows and software engineering practices; led the redesign of 90% of laboratory curricula across ten core courses toward Python and Linux-based frameworks.</li>
               <li>Mentor undergraduate cohorts in experimental setup, Python scientific computing, reproducible model evaluation, and technical documentation.</li>
               <li>Serve as technical advisor to the Department Chair on network laboratory audits and AI/cybersecurity curriculum gap analyses, and oversee examination logistics for 600+ students across engineering tracks.</li>
@@ -663,7 +693,7 @@
         <li><a href="https://github.com/wasimhezam" rel="me noopener noreferrer" target="_blank">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/wasimhezam" rel="me noopener noreferrer" target="_blank">LinkedIn</a></li>
         <li><a href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV (PDF)</a></li>
-        <li><a href="/research-statement.html" rel="noopener noreferrer" target="_blank">Research statement</a></li>
+        <li><a href="/research-statement.html">Research statement</a></li>
       </ul>
     </section>
 
@@ -673,7 +703,7 @@
     <div class="container footer-inner">
       <p>© 2026 Wasim Hezam · Last updated December 2026</p>
       <div class="footer-links">
-        <a href="/research-statement.html" rel="noopener noreferrer" target="_blank">Research statement</a>
+        <a href="/research-statement.html">Research statement</a>
         <a href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV</a>
         <a href="#top">Back to top ↑</a>
       </div>
