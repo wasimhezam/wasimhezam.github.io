@@ -14,7 +14,7 @@ Personal academic website of **Wasim Hezam**, Assistant Lecturer in Computer Sci
 - `cv/Wasim_Hezam_CV.pdf` — curriculum vitae (PDF); `cv/Wasim_Hezam_CV.html` is its editable source
 - `style.css` — shared styling, responsive rules, and automatic dark mode
 - `404.html` — custom not-found page
-- `under-construction.html` — temporary maintenance / under-construction page matching the main site design (`noindex`)
+- `maintenance.html` — temporary site maintenance page matching the main site design (`noindex`)
 - `robots.txt`, `sitemap.xml`, `site.webmanifest` — search-engine and browser metadata
 - `favicon.png`, `apple-touch-icon.png`, `avatar.png`, `headshot.jpg`, `social-card.png` — icons, portrait, and link-preview image
 
@@ -33,7 +33,7 @@ python3 -m http.server 8000
 - **Research statement:** edit `research-statement.html` and regenerate `research-statement.pdf`.
 - **Publications and research:** edit the relevant sections in `index.html`; update the case study page and research statement when needed.
 - **Deploy:** push to `main`; GitHub Pages publishes automatically.
-- **Temporary maintenance mode:** back up `index.html` (e.g., `mv index.html index.live.html`) and copy `under-construction.html` to `index.html` (`cp under-construction.html index.html`). Restore `index.live.html` to `index.html` when ready.
+- **Temporary maintenance mode:** back up `index.html` (e.g., `mv index.html index.live.html`) and copy `maintenance.html` to `index.html` (`cp maintenance.html index.html`). Restore `index.live.html` to `index.html` when ready.
 
 ## Notes
 
