@@ -4,7 +4,7 @@ Personal academic website of **Wasim Hezam**, Assistant Lecturer in Computer Sci
 
 **Live site:** https://wasimhezam.github.io
 
-![Website preview](social-card.png)
+![Website preview](social-card-dark.png)
 
 ## What's here
 
@@ -12,11 +12,12 @@ Personal academic website of **Wasim Hezam**, Assistant Lecturer in Computer Sci
 - `research/pd-xai-voice-diagnostics/` — case study (v1.1.0) on leakage audits, cross-dataset shift, gender ablation, Adebayo sanity checks, and explainable AI reliability for Parkinson's voice diagnostics, with web-sized figures (`fig1`, `fig3`, `fig4`, `fig5`, `fig6`)
 - `research-statement.html` / `research-statement.pdf` — research statement (web and 2-page PDF)
 - `cv/Wasim_Hezam_CV.pdf` — curriculum vitae (PDF); `cv/Wasim_Hezam_CV.html` is its editable source
-- `style.css` — shared styling, responsive rules, and automatic dark mode
+- `style.css` — shared styling, Dark-default + Light theme tokens, custom logo cursor, loading ring animations, responsive rules, and print mode
+- `site.js` — Dark/Light theme switcher (`localStorage`), logo cursor controller, loading-circle state handler, and scroll-spy navigation
 - `404.html` — custom not-found page
 - `maintenance.html` — temporary site maintenance page matching the main site design (`noindex`)
 - `robots.txt`, `sitemap.xml`, `site.webmanifest` — search-engine and browser metadata
-- `favicon.png`, `apple-touch-icon.png`, `avatar.png`, `headshot.jpg`, `social-card.png` — icons, portrait, and link-preview image
+- `favicon.png`, `favicon-dark.png`, `apple-touch-icon.png`, `apple-touch-icon-dark.png`, `avatar.png`, `avatar-light.png`, `headshot.jpg`, `headshot.png`, `social-card.png`, `social-card-dark.png` — Light/Dark monochrome emblem variants, portrait (`headshot.png` adaptive cutout), and link-preview images
 
 ## Local preview
 

@@ -7,12 +7,23 @@
   <meta name="description" content="The academic portfolio of Wasim Hezam is currently undergoing scheduled updates and will return shortly.">
   <meta name="author" content="Wasim Hezam">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta id="site-theme-color" name="theme-color" content="#000000">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="icon" href="/favicon.png?v=3" type="image/png" sizes="64x64">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link id="site-favicon" rel="icon" href="/favicon-dark.png?v=5" type="image/png" sizes="64x64">
+  <link id="site-apple-icon" rel="apple-touch-icon" href="/apple-touch-icon-dark.png?v=5">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("is-loading");
+      try {
+        root.dataset.theme = localStorage.getItem("wasim-theme") === "light" ? "light" : "dark";
+      } catch {
+        root.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=7">
+  <script src="/site.js?v=5" defer></script>
 </head>
 <body id="top">
 
@@ -21,7 +32,14 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="#top" aria-label="Wasim Hezam — back to top">
-        <img src="/favicon.png?v=3" width="36" height="36" alt="">
+        <span class="logo-mark" aria-hidden="true">
+          <img class="logo-img logo-img-dark" src="/favicon-dark.png?v=5" width="36" height="36" alt="">
+          <img class="logo-img logo-img-light" src="/favicon.png?v=5" width="36" height="36" alt="">
+          <svg class="logo-spinner" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="logo-spinner-track" cx="22" cy="22" r="20"></circle>
+            <circle class="logo-spinner-arc" cx="22" cy="22" r="20"></circle>
+          </svg>
+        </span>
         <span class="logo-text">Wasim Hezam</span>
       </a>
       <nav aria-label="Main">
@@ -29,7 +47,18 @@
         <a href="#resources">Resources</a>
         <a href="#contact">Contact</a>
       </nav>
-      <a class="header-cv" href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV <span aria-hidden="true">↓</span></a>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="header-cv" href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV <span aria-hidden="true">↓</span></a>
+      </div>
     </div>
   </header>
 
@@ -59,7 +88,9 @@
           <li><a href="/research-statement.html">Research statement</a></li>
         </ul>
       </div>
-      <img class="avatar" src="/headshot.jpg" width="400" height="400" alt="Portrait of Wasim Hezam" decoding="async">
+      <div class="avatar-frame">
+        <img class="avatar" src="/headshot.png?v=6" width="400" height="400" alt="Portrait of Wasim Hezam" decoding="async">
+      </div>
     </section>
 
     <!-- ============ STATUS NOTICE ============ -->
@@ -140,33 +171,6 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    (() => {
-      const links = Array.from(document.querySelectorAll('nav a[href^="#"]'));
-      const sections = links
-        .map((link) => document.querySelector(link.getAttribute('href')))
-        .filter(Boolean);
-      if (!sections.length) return;
-
-      const update = () => {
-        let current = null;
-        for (const section of sections) {
-          if (section.getBoundingClientRect().top <= 140) current = section;
-        }
-        links.forEach((link) => {
-          if (current && link.getAttribute('href') === '#' + current.id) {
-            link.setAttribute('aria-current', 'location');
-          } else {
-            link.removeAttribute('aria-current');
-          }
-        });
-      };
-
-      document.addEventListener('scroll', update, { passive: true });
-      update();
-    })();
-  </script>
 
 </body>
 </html>
