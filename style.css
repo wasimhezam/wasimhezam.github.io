@@ -1364,11 +1364,12 @@ code {
 
 /* ---------- Print (CV-friendly) ---------- */
 @media print {
-  @page { size: A4; margin: 16mm 15mm; }
+  @page { size: A4; margin: 14mm 15mm; }
 
   :root,
   :root[data-theme="dark"],
   :root[data-theme="light"] {
+    color-scheme: light;
     --bg: #ffffff;
     --surface: #ffffff;
     --text: #000000;
@@ -1379,13 +1380,16 @@ code {
     --accent-contrast: #ffffff;
   }
 
-  html { scroll-behavior: auto; }
+  html {
+    background: #ffffff;
+    scroll-behavior: auto;
+  }
 
   body {
     background: #ffffff;
     color: #000000;
-    font-size: 10.5pt;
-    line-height: 1.55;
+    font-size: 10pt;
+    line-height: 1.48;
   }
 
   .site-header,
@@ -1408,13 +1412,28 @@ code {
 
   .section,
   .page-hero {
-    padding: 1rem 0;
+    padding: 0.9rem 0;
     border-color: #dddddd;
   }
 
-  .page-hero { padding-top: 0; padding-bottom: 0.75rem; }
+  .section.statement { padding: 0.85rem 0 0; }
 
-  .page-title { font-size: 22pt; }
+  .statement h2 {
+    margin: 1.25rem 0 0.45rem;
+    font-size: 1.3rem;
+  }
+
+  .statement p,
+  .statement li { margin: 0 0 0.55rem; }
+
+  .statement ul,
+  .statement ol { margin: 0.35rem 0 0.7rem; }
+
+  .statement li { margin-bottom: 0.38rem; }
+
+  .page-hero { padding-top: 0; padding-bottom: 0.7rem; }
+
+  .page-title { font-size: 21pt; }
 
   .card,
   .timeline-item,
