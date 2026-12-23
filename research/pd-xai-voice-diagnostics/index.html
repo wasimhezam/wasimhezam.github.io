@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>High-Fidelity Diagnostic Biomarkers or Methodological Artifacts? — Research case study · Wasim Hezam</title>
-  <meta name="description" content="A leakage-free, collinearity-aware, and sanity-audited explainable AI benchmark (v1.1.0) for voice-based Parkinson's disease classification on the Oxford and Sakar UCI cohorts.">
+  <title>Parkinson's Voice XAI Case Study — Wasim Hezam</title>
+  <meta name="description" content="A leakage-free, collinearity-aware XAI benchmark (v1.1.0) for Parkinson's voice classification on the Oxford and Sakar UCI cohorts.">
   <meta name="author" content="Wasim Hezam">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://wasimhezam.github.io/research/pd-xai-voice-diagnostics/">
@@ -16,31 +16,39 @@
     (() => {
       const root = document.documentElement;
       root.classList.add("is-loading");
+      let theme = "dark";
       try {
-        root.dataset.theme = localStorage.getItem("wasim-theme") === "light" ? "light" : "dark";
+        theme = localStorage.getItem("wasim-theme") === "light" ? "light" : "dark";
       } catch {
-        root.dataset.theme = "dark";
+        theme = "dark";
       }
+      root.dataset.theme = theme;
+      const themeColor = document.getElementById("site-theme-color");
+      if (themeColor) {
+        themeColor.setAttribute("content", theme === "light" ? "#ffffff" : "#000000");
+      }
+      window.setTimeout(() => root.classList.remove("is-loading"), 2500);
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=8">
-  <script src="/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="/style.css?v=12">
+  <script src="/site.js?v=6" defer></script>
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Wasim Hezam — Academic Portfolio">
-  <meta property="og:title" content="High-Fidelity Diagnostic Biomarkers or Methodological Artifacts?">
-  <meta property="og:description" content="A leakage-free, collinearity-aware, and sanity-audited XAI benchmark (v1.1.0) for voice-based Parkinson's disease classification on the Oxford and Sakar UCI cohorts.">
+  <meta property="og:title" content="Why Post-Hoc Explainable Artificial Intelligence Fails Under Acoustic Multicollinearity and High Dimensionality: Multi-Seed Faithfulness, LIME Collapse, and Grouped Shapley Remediation in Parkinson's Voice Diagnostics">
+  <meta property="og:description" content="A leakage-free, collinearity-aware XAI benchmark (v1.1.0) for Parkinson's voice classification on the Oxford and Sakar UCI cohorts.">
   <meta property="og:url" content="https://wasimhezam.github.io/research/pd-xai-voice-diagnostics/">
-  <meta property="og:image" content="https://wasimhezam.github.io/social-card-dark.png">
-  <meta property="og:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University.">
+  <meta property="og:image" content="https://wasimhezam.github.io/social-card-case-study.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Parkinson's voice XAI case study — Wasim Hezam. Why post-hoc explainable AI fails under acoustic multicollinearity and high dimensionality.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="High-Fidelity Diagnostic Biomarkers or Methodological Artifacts?">
-  <meta name="twitter:description" content="A leakage-free, collinearity-aware, and sanity-audited XAI benchmark (v1.1.0) for voice-based Parkinson's disease classification.">
-  <meta name="twitter:image" content="https://wasimhezam.github.io/social-card-dark.png">
-  <meta name="twitter:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University.">
+  <meta name="twitter:title" content="Why Post-Hoc Explainable Artificial Intelligence Fails Under Acoustic Multicollinearity and High Dimensionality: Multi-Seed Faithfulness, LIME Collapse, and Grouped Shapley Remediation in Parkinson's Voice Diagnostics">
+  <meta name="twitter:description" content="A leakage-free, collinearity-aware XAI benchmark (v1.1.0) for Parkinson's voice classification on the Oxford and Sakar UCI cohorts.">
+  <meta name="twitter:image" content="https://wasimhezam.github.io/social-card-case-study.png">
+  <meta name="twitter:image:alt" content="Parkinson's voice XAI case study — Wasim Hezam. Why post-hoc explainable AI fails under acoustic multicollinearity and high dimensionality.">
 </head>
 <body id="top">
 
@@ -68,7 +76,7 @@
         <a href="/#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
@@ -90,7 +98,7 @@
           <a href="/">Home</a><span aria-hidden="true">/</span><a href="/#research">Research</a><span aria-hidden="true">/</span>Case study
         </p>
         <p class="eyebrow">Research case study · v1.1.0</p>
-        <h1 class="page-title">High-Fidelity Diagnostic Biomarkers or Methodological Artifacts?</h1>
+        <h1 class="page-title page-title-long">Why Post-Hoc Explainable Artificial Intelligence Fails Under Acoustic Multicollinearity and High Dimensionality: Multi-Seed Faithfulness, LIME Collapse, and Grouped Shapley Remediation in Parkinson's Voice Diagnostics</h1>
         <p class="page-subtitle">
           A leakage-free, collinearity-aware, and sanity-audited XAI benchmark for
           voice-based Parkinson's disease classification.
@@ -113,15 +121,11 @@
           </div>
           <div class="meta-item">
             <span class="meta-label">Timeline</span>
-            <span class="meta-value">2024 – present</span>
-          </div>
-          <div class="meta-item">
-            <span class="meta-label">Venue</span>
-            <span class="meta-value">4SRIC 2026 · Project ID 4SRIC-0033</span>
+            <span class="meta-value">2024 – Present</span>
           </div>
           <div class="meta-item">
             <span class="meta-label">Status</span>
-            <span class="meta-value">Report v1.1.0 · Manuscript in preparation</span>
+            <span class="meta-value">Report v1.1.0 · Manuscript submitted</span>
           </div>
         </div>
         <ul class="chips" aria-label="Project topics">
@@ -133,6 +137,19 @@
           <li>Parkinson's disease</li>
         </ul>
       </header>
+
+      <nav class="container case-toc" aria-label="On this page">
+        <p class="case-toc-label">On this page</p>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#data">Data and measurement</a></li>
+          <li><a href="#design">Study design</a></li>
+          <li><a href="#findings">What the audit found</a></li>
+          <li><a href="#protocol">Audit protocol &amp; guidance</a></li>
+          <li><a href="#limitations">Limitations &amp; scope</a></li>
+          <li><a href="#cite">Outputs, code &amp; citation</a></li>
+        </ul>
+      </nav>
 
       <!-- ============ OVERVIEW ============ -->
       <section class="container section" id="overview">
@@ -152,6 +169,16 @@
               cross-cohort transfer, multi-metric causal faithfulness, Adebayo
               label-randomization controls, and physiological-family Shapley grouping.
             </p>
+          </div>
+
+          <div class="callout key-takeaways">
+            <p class="callout-label">Key takeaways</p>
+            <ul>
+              <li><strong>Leakage inflates apparent accuracy and hides miscalibration.</strong> Pre-split SMOTE added up to +33.17 pp Balanced Accuracy, and subject-wise evaluation exposed .157 ECE where pre-split <code>HistGB</code> appeared calibrated at .027.</li>
+              <li><strong>Collinearity destabilizes raw SHAP rankings.</strong> Summing Shapley values within physiological acoustic families stabilized Sakar rankings to ρ = .857–.924 across all five models (K = 5 seeds).</li>
+              <li><strong>Faithfulness must be audited, not assumed.</strong> On 753-feature Sakar, LIME collapsed to near-random deletion AOPC (+.005–+.026), while label-randomization controls flagged neural invariance on small-sample Oxford.</li>
+              <li><strong>Gender does not explain Sakar accuracy, but domain shift is severe.</strong> Removing gender left discrimination nearly unchanged (<code>HistGB</code> 74.8% vs. 74.7% Balanced Accuracy), while Oxford → Sakar transfer collapsed at fixed 0.50 cutoffs (100% sensitivity, 0% specificity; <code>PPE</code> SMD = +3.97).</li>
+            </ul>
           </div>
 
           <h3>The clinical and methodological problem</h3>
@@ -412,7 +439,10 @@
 
         <figure class="figure">
           <div class="figure-frame" tabindex="0">
-            <img src="fig1_leakage_inflation.png" width="1400" height="983" loading="lazy" alt="Grouped bar charts comparing balanced accuracy and ROC-AUC across five validation regimes for the Oxford and Sakar cohorts.">
+            <picture>
+              <source srcset="fig1_leakage_inflation.webp" type="image/webp">
+              <img src="fig1_leakage_inflation.png" width="1400" height="983" loading="lazy" decoding="async" alt="Grouped bar charts comparing balanced accuracy and ROC-AUC across five validation regimes for the Oxford and Sakar cohorts.">
+            </picture>
           </div>
           <figcaption>
             Figure 2. Validation-regime impact across 10 seeds (mean ± SD).
@@ -447,7 +477,10 @@
 
         <figure class="figure">
           <div class="figure-frame" tabindex="0">
-            <img src="fig3_xai_stability_comparison.png" width="1400" height="597" loading="lazy" alt="Bar charts of multi-seed cross-fold SHAP rank stability across all five models for raw features, correlated clusters, and acoustic families on Oxford and Sakar.">
+            <picture>
+              <source srcset="fig3_xai_stability_comparison.webp" type="image/webp">
+              <img src="fig3_xai_stability_comparison.png" width="1400" height="597" loading="lazy" decoding="async" alt="Bar charts of multi-seed cross-fold SHAP rank stability across all five models for raw features, correlated clusters, and acoustic families on Oxford and Sakar.">
+            </picture>
           </div>
           <figcaption>
             Figure 3. Multi-seed (K = 5, mean ± SD) cross-fold SHAP rank stability
@@ -488,7 +521,10 @@
 
         <figure class="figure">
           <div class="figure-frame" tabindex="0">
-            <img src="fig4_faithfulness_deletion_aopc.png" width="1400" height="528" loading="lazy" alt="Deletion faithfulness curves for SHAP across five models and LIME across top-k attributed features for Oxford and Sakar.">
+            <picture>
+              <source srcset="fig4_faithfulness_deletion_aopc.webp" type="image/webp">
+              <img src="fig4_faithfulness_deletion_aopc.png" width="1400" height="528" loading="lazy" decoding="async" alt="Deletion faithfulness curves for SHAP across five models and LIME across top-k attributed features for Oxford and Sakar.">
+            </picture>
           </div>
           <figcaption>
             Figure 4. Stepwise Deletion faithfulness across top-10 attributed
@@ -530,7 +566,10 @@
 
         <figure class="figure">
           <div class="figure-frame" tabindex="0">
-            <img src="fig5_cross_dataset_shift.png" width="1600" height="482" loading="lazy" alt="Three-panel figure showing bidirectional cross-dataset subject ROC-AUC, Youden-J threshold recovery, and standardized mean differences between Sakar and Oxford.">
+            <picture>
+              <source srcset="fig5_cross_dataset_shift.webp" type="image/webp">
+              <img src="fig5_cross_dataset_shift.png" width="1600" height="482" loading="lazy" decoding="async" alt="Three-panel figure showing bidirectional cross-dataset subject ROC-AUC, Youden-J threshold recovery, and standardized mean differences between Sakar and Oxford.">
+            </picture>
           </div>
           <figcaption>
             Figure 5. Cross-dataset transfer across 16 aligned features: (A)
@@ -543,7 +582,10 @@
 
         <figure class="figure">
           <div class="figure-frame" tabindex="0">
-            <img src="fig6_faithfulness_sanity_and_gender.png" width="1600" height="479" loading="lazy" alt="Three-panel figure showing multi-metric Deletion, Insertion, and Grouped Family AOPC, Adebayo label-randomization sanity checks, and Sakar 753-vs-752 gender ablation.">
+            <picture>
+              <source srcset="fig6_faithfulness_sanity_and_gender.webp" type="image/webp">
+              <img src="fig6_faithfulness_sanity_and_gender.png" width="1600" height="479" loading="lazy" decoding="async" alt="Three-panel figure showing multi-metric Deletion, Insertion, and Grouped Family AOPC, Adebayo label-randomization sanity checks, and Sakar 753-vs-752 gender ablation.">
+            </picture>
           </div>
           <figcaption>
             Figure 6. (A) Five-model mean excess AOPC across Deletion, Insertion,
@@ -644,10 +686,10 @@
               rather than conditional in-manifold imputation.
             </li>
             <li>
-              <strong>Not yet peer reviewed.</strong> The poster was presented at
-              4SRIC 2026 and the technical report is v1.1.0; a manuscript is in
-              preparation. Results should be read as an open reproducible benchmark
-              and methodological audit rather than clinical validation.
+              <strong>Not yet published.</strong> The technical report is
+              v1.1.0 and the manuscript has been submitted to a journal. Results
+              should be read as an open reproducible benchmark and methodological
+              audit rather than clinical validation.
             </li>
           </ul>
           <p>
@@ -667,35 +709,20 @@
             The public repository (<code>v1.1.0</code>, MIT License) contains the
             benchmark code, SHA-256 dataset verifiers, 11 automated CI tests,
             executed walkthrough notebook, statistical tables, and editable
-            DOCX/PDF/Markdown technical report. The 4SRIC poster is available on
-            request.
+            DOCX/PDF/Markdown technical report.
           </p>
           <div class="page-actions">
             <a class="button primary" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">GitHub repository</a>
             <a class="button" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.pdf" rel="noopener noreferrer" target="_blank">Technical report (PDF)</a>
             <a class="button" href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.md" rel="noopener noreferrer" target="_blank">Technical report (MD)</a>
-            <a class="button" href="mailto:wasimhezam@gmail.com?subject=4SRIC%20poster%20request">Request poster</a>
           </div>
-
-          <h3>Cite the poster</h3>
-          <details class="cite-details" open>
-            <summary>BibTeX</summary>
-            <pre><code>@misc{hezam2026pdvoice,
-  author       = {Hezam, Wasim},
-  title        = {High-Fidelity Diagnostic Biomarkers or Methodological Artifacts? A Robust Clinical ML Framework for Parkinson's Disease Voice Classification},
-  howpublished = {Poster presentation, 4th Student Research and Innovation Conference (4SRIC)},
-  address      = {Ta'izz, Yemen},
-  year         = {2026},
-  note         = {Project ID 4SRIC-0033}
-}</code></pre>
-          </details>
 
           <h3>Cite the software (v1.1.0)</h3>
           <details class="cite-details">
             <summary>BibTeX</summary>
             <pre><code>@misc{hezam2026pdxai,
   author       = {Hezam, Wasim},
-  title        = {Leakage-Free and Collinearity-Aware Explainable Artificial Intelligence for Voice-Based Parkinson's Disease Diagnostics},
+  title        = {Why Post-Hoc Explainable Artificial Intelligence Fails Under Acoustic Multicollinearity and High Dimensionality: Multi-Seed Faithfulness, LIME Collapse, and Grouped Shapley Remediation in Parkinson's Voice Diagnostics},
   year         = {2026},
   howpublished = {GitHub repository},
   note         = {Version 1.1.0, MIT License},

@@ -475,6 +475,12 @@ h1 {
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+.avatar-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .avatar {
   display: block;
   width: 100%;
@@ -565,6 +571,7 @@ h1 {
 .prose li,
 .vision-list li,
 .callout p,
+.callout li,
 .statement p,
 .statement li {
   text-align: justify;
@@ -898,6 +905,14 @@ h1 {
 
 .simple-list div strong { color: var(--text); }
 
+.simple-list a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.simple-list a:hover { text-decoration: underline; }
+
 /* ---------- Skills groups ---------- */
 .two-col {
   display: grid;
@@ -962,6 +977,11 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+.page-title-long {
+  max-width: 34ch;
+  font-size: clamp(1.9rem, 4.4vw, 2.55rem);
+}
+
 .page-subtitle {
   max-width: 60ch;
   margin: 1rem 0 0;
@@ -1017,7 +1037,27 @@ h1 {
   background: var(--accent-soft);
 }
 
-.callout p { margin: 0; font-size: 0.96rem; }
+.callout p { margin: 0.35rem 0; font-size: 0.96rem; }
+
+.callout p.callout-label { margin: 0 0 0.25rem; }
+
+.callout ul {
+  margin: 0.55rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.94rem;
+}
+
+.callout li { margin: 0.35rem 0; }
+
+.callout > :last-child { margin-bottom: 0; }
+
+.callout a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.callout a:hover { text-decoration: underline; }
 
 .callout-label {
   margin: 0 0 0.25rem;
@@ -1056,6 +1096,48 @@ h1 {
 .prose li { margin: 0.3rem 0; }
 
 .case-study .section { padding: 2.75rem 0; }
+
+.case-toc {
+  display: block;
+  margin: 0.5rem auto 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  justify-self: auto;
+}
+
+.case-toc-label {
+  margin: 0 0 0.55rem;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.case-toc ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.case-toc a {
+  color: var(--muted);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.case-toc a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
 
 .stat-grid {
   display: grid;
@@ -1100,6 +1182,8 @@ h1 {
   border-radius: 10px;
   background: #ffffff;
 }
+
+.figure-frame picture { display: block; }
 
 .figure-frame img {
   display: block;
@@ -1362,6 +1446,10 @@ code {
   .logo-text { display: none; }
 }
 
+@media (max-width: 720px) {
+  .case-toc ul { grid-template-columns: 1fr; }
+}
+
 /* ---------- Print (CV-friendly) ---------- */
 @media print {
   @page { size: A4; margin: 14mm 15mm; }
@@ -1400,6 +1488,7 @@ code {
   .avatar-frame,
   .avatar,
   .breadcrumb,
+  .case-toc,
   .page-actions,
   .site-footer { display: none !important; }
 

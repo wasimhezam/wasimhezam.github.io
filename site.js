@@ -50,7 +50,6 @@
       const nextLabel = isLight ? "Switch to dark mode" : "Switch to light mode";
       toggle.setAttribute("aria-label", nextLabel);
       toggle.setAttribute("title", nextLabel);
-      toggle.setAttribute("aria-pressed", isLight ? "true" : "false");
     }
   };
 
@@ -132,9 +131,15 @@
       setSiteLoading(true, opensNewTab ? 1600 : 8000);
     });
 
-    // Custom logo cursor with synced loading ring (works on hybrid touch+mouse laptops via any-pointer: fine)
+    // Custom logo cursor with synced loading ring (works on hybrid touch+mouse laptops via any-pointer: fine).
+    // Keep the native cursor when reduced-motion or high-contrast preferences are active.
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersHighContrast = window.matchMedia && (
+      window.matchMedia("(prefers-contrast: more)").matches ||
+      window.matchMedia("(forced-colors: active)").matches
+    );
     const hasFinePointer = !window.matchMedia || window.matchMedia("(any-pointer: fine)").matches;
-    if (hasFinePointer) {
+    if (hasFinePointer && !prefersReducedMotion && !prefersHighContrast) {
       const initialIcon = getTheme() === "light" ? LIGHT_ICON : DARK_ICON;
       const cursor = document.createElement("div");
       cursor.id = "site-cursor";

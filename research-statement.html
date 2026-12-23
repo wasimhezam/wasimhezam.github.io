@@ -16,31 +16,39 @@
     (() => {
       const root = document.documentElement;
       root.classList.add("is-loading");
+      let theme = "dark";
       try {
-        root.dataset.theme = localStorage.getItem("wasim-theme") === "light" ? "light" : "dark";
+        theme = localStorage.getItem("wasim-theme") === "light" ? "light" : "dark";
       } catch {
-        root.dataset.theme = "dark";
+        theme = "dark";
       }
+      root.dataset.theme = theme;
+      const themeColor = document.getElementById("site-theme-color");
+      if (themeColor) {
+        themeColor.setAttribute("content", theme === "light" ? "#ffffff" : "#000000");
+      }
+      window.setTimeout(() => root.classList.remove("is-loading"), 2500);
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=8">
-  <script src="/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="/style.css?v=12">
+  <script src="/site.js?v=6" defer></script>
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Wasim Hezam — Academic Portfolio">
   <meta property="og:title" content="Research Statement — Wasim Hezam">
   <meta property="og:description" content="Trustworthy clinical machine learning for low-resource diagnostics: leakage-free evaluation, explainable AI, and health data governance.">
   <meta property="og:url" content="https://wasimhezam.github.io/research-statement.html">
-  <meta property="og:image" content="https://wasimhezam.github.io/social-card-dark.png">
-  <meta property="og:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University.">
+  <meta property="og:image" content="https://wasimhezam.github.io/social-card-statement.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Research statement — Wasim Hezam. Trustworthy clinical machine learning for low-resource diagnostics.">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Research Statement — Wasim Hezam">
   <meta name="twitter:description" content="Trustworthy clinical machine learning for low-resource diagnostics.">
-  <meta name="twitter:image" content="https://wasimhezam.github.io/social-card-dark.png">
-  <meta name="twitter:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University.">
+  <meta name="twitter:image" content="https://wasimhezam.github.io/social-card-statement.png">
+  <meta name="twitter:image:alt" content="Research statement — Wasim Hezam. Trustworthy clinical machine learning for low-resource diagnostics.">
 </head>
 <body id="top">
 
@@ -68,7 +76,7 @@
         <a href="/#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
@@ -149,8 +157,8 @@
             <code>MLP</code> saliency. Recent 2026 audits (Rettori et al., 2026;
             Twala, 2026) independently highlighted predictive leakage and missing
             fidelity checks; this benchmark turns both problems into an executable
-            verification gate. I presented the earlier findings at 4SRIC 2026,
-            and the v1.1.0 manuscript is in preparation.
+            verification gate, and the v1.1.0 manuscript has been submitted to a
+            journal.
           </p>
           <p>
             To test whether these failure modes scale to deep waveform models on
@@ -207,8 +215,8 @@
 
           <h2>Current work and availability</h2>
           <p>
-            Current work includes preparing the PD voice XAI benchmark manuscript
-            for submission, extending longitudinal validation through an approved
+            Current work includes the PD voice XAI benchmark manuscript, now
+            submitted to a journal, extending longitudinal validation through an approved
             investigator account on the LONI/IDA portal for the Parkinson's
             Progression Markers Initiative (PPMI), and advancing the cross-hospital
             ECG XAI study from its completed 3-seed pilot into a full multi-cohort

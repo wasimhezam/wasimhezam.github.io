@@ -15,15 +15,22 @@
     (() => {
       const root = document.documentElement;
       root.classList.add("is-loading");
+      let theme = "dark";
       try {
-        root.dataset.theme = localStorage.getItem("wasim-theme") === "light" ? "light" : "dark";
+        theme = localStorage.getItem("wasim-theme") === "light" ? "light" : "dark";
       } catch {
-        root.dataset.theme = "dark";
+        theme = "dark";
       }
+      root.dataset.theme = theme;
+      const themeColor = document.getElementById("site-theme-color");
+      if (themeColor) {
+        themeColor.setAttribute("content", theme === "light" ? "#ffffff" : "#000000");
+      }
+      window.setTimeout(() => root.classList.remove("is-loading"), 2500);
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=8">
-  <script src="/site.js?v=5" defer></script>
+  <link rel="stylesheet" href="/style.css?v=12">
+  <script src="/site.js?v=6" defer></script>
 </head>
 <body id="top">
 
@@ -48,7 +55,7 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode" aria-pressed="false">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
           <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
@@ -89,7 +96,10 @@
         </ul>
       </div>
       <div class="avatar-frame">
-        <img class="avatar" src="/headshot.png?v=6" width="400" height="400" alt="Portrait of Wasim Hezam" decoding="async">
+        <picture>
+          <source srcset="/headshot.webp?v=7" type="image/webp">
+          <img class="avatar" src="/headshot.jpg?v=7" width="400" height="400" alt="Portrait of Wasim Hezam" decoding="async" fetchpriority="high">
+        </picture>
       </div>
     </section>
 
