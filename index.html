@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="darkreader-lock">
   <title>Wasim Hezam — Assistant Lecturer in Computer Science &amp; AI</title>
   <meta name="description" content="Wasim Hezam — Assistant Lecturer in Computer Science &amp; AI at Taiz University. Research on explainable AI, leakage-free clinical ML, EEG neurosteering robustness, and health data governance.">
   <meta name="author" content="Wasim Hezam">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://wasimhezam.github.io/">
   <meta id="site-theme-color" name="theme-color" content="#000000">
+  <meta id="site-color-scheme" name="color-scheme" content="dark">
   <link rel="manifest" href="/site.webmanifest">
   <link id="site-favicon" rel="icon" href="/favicon-dark.png?v=5" type="image/png" sizes="64x64">
   <link id="site-apple-icon" rel="apple-touch-icon" href="/apple-touch-icon-dark.png?v=5">
@@ -27,11 +29,15 @@
       if (themeColor) {
         themeColor.setAttribute("content", theme === "light" ? "#ffffff" : "#000000");
       }
+      const colorScheme = document.getElementById("site-color-scheme");
+      if (colorScheme) {
+        colorScheme.setAttribute("content", theme === "light" ? "only light" : "dark");
+      }
       window.setTimeout(() => root.classList.remove("is-loading"), 2500);
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=13">
-  <script src="/site.js?v=6" defer></script>
+  <link rel="stylesheet" href="/style.css?v=14">
+  <script src="/site.js?v=7" defer></script>
 
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website">

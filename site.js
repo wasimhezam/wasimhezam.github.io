@@ -18,6 +18,7 @@
     const favicon = document.getElementById("site-favicon");
     const appleIcon = document.getElementById("site-apple-icon");
     const themeColor = document.getElementById("site-theme-color");
+    const colorScheme = document.getElementById("site-color-scheme");
     const toggle = document.getElementById("theme-toggle");
     const cursorImg = document.getElementById("cursor-logo-img");
 
@@ -32,6 +33,9 @@
     }
     if (themeColor) {
       themeColor.setAttribute("content", isLight ? "#ffffff" : "#000000");
+    }
+    if (colorScheme) {
+      colorScheme.setAttribute("content", isLight ? "only light" : "dark");
     }
     if (cursorImg) {
       cursorImg.setAttribute("src", isLight ? LIGHT_ICON : DARK_ICON);
