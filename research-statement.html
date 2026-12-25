@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Research Statement — Wasim Hezam</title>
-  <meta name="description" content="Research statement of Wasim Hezam: trustworthy clinical machine learning, leakage-free evaluation, and explainable AI for low-resource diagnostics.">
+  <meta name="description" content="Research statement of Wasim Hezam: trustworthy clinical machine learning, leakage-free evaluation, explainable AI, and adversarial robustness for EEG neurosteering.">
   <meta name="author" content="Wasim Hezam">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://wasimhezam.github.io/research-statement.html">
@@ -30,13 +30,13 @@
       window.setTimeout(() => root.classList.remove("is-loading"), 2500);
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=12">
+  <link rel="stylesheet" href="/style.css?v=13">
   <script src="/site.js?v=6" defer></script>
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Wasim Hezam — Academic Portfolio">
   <meta property="og:title" content="Research Statement — Wasim Hezam">
-  <meta property="og:description" content="Trustworthy clinical machine learning for low-resource diagnostics: leakage-free evaluation, explainable AI, and health data governance.">
+  <meta property="og:description" content="Trustworthy clinical machine learning for low-resource diagnostics: leakage-free evaluation, explainable AI, health data governance, and adversarial robustness for EEG neurosteering.">
   <meta property="og:url" content="https://wasimhezam.github.io/research-statement.html">
   <meta property="og:image" content="https://wasimhezam.github.io/social-card-statement.png">
   <meta property="og:image:type" content="image/png">
@@ -46,7 +46,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Research Statement — Wasim Hezam">
-  <meta name="twitter:description" content="Trustworthy clinical machine learning for low-resource diagnostics.">
+  <meta name="twitter:description" content="Trustworthy clinical machine learning for low-resource diagnostics, explainable AI, and EEG neurosteering robustness.">
   <meta name="twitter:image" content="https://wasimhezam.github.io/social-card-statement.png">
   <meta name="twitter:image:alt" content="Research statement — Wasim Hezam. Trustworthy clinical machine learning for low-resource diagnostics.">
 </head>
@@ -101,7 +101,8 @@
         <p class="page-subtitle">Trustworthy clinical machine learning for low-resource diagnostics</p>
         <p class="statement-meta">
           Wasim Hezam · Assistant Lecturer, Department of Computer Science, Taiz University ·
-          Ta'izz, Yemen · Updated December 2026
+          Ta'izz, Yemen · <a href="https://orcid.org/0009-0000-4477-4487" rel="me noopener noreferrer" target="_blank">ORCID 0009-0000-4477-4487</a> ·
+          Updated December 2026
         </p>
         <p class="print-only">wasimhezam@gmail.com · wasimhezam.github.io · github.com/wasimhezam</p>
         <div class="page-actions">
@@ -117,16 +118,14 @@
           <p>
             The communities with the highest burden of neurological and
             cardiovascular disease often have the least access to specialist
-            diagnosis. In Yemen, as in many low-resource settings, a patient with
-            early Parkinson's disease may wait years for a neurologist or
-            neuroimaging study, while ECG interpretation depends on scarce
-            specialist capacity. Physiological signals such as voice and 12-lead
-            ECGs are attractive in this context: non-invasive, inexpensive, and
-            collectible on accessible hardware. Yet a low-cost test is clinically
-            useful only if clinicians can trust it. That requires models that
-            generalize across patients and hospitals, evaluations that reflect
-            deployment, and explanations that survive quantitative scrutiny rather
-            than merely decorating a paper.
+            diagnosis. In Yemen, a patient with early Parkinson's disease may wait
+            years for a neurologist, while ECG interpretation depends on scarce
+            specialist capacity. Voice and 12-lead ECGs are attractive in this
+            context: non-invasive, inexpensive, and collectible on accessible
+            hardware. Yet a low-cost test is clinically useful only if clinicians
+            can trust it. That requires models that generalize across patients and
+            hospitals, evaluations that reflect deployment, and explanations that
+            survive quantitative scrutiny rather than merely decorating a paper.
           </p>
 
           <h2>What I have built so far</h2>
@@ -165,14 +164,25 @@
             large clinical cohorts, I also completed a 3-seed cross-hospital 12-lead
             ECG XAI pilot across 32,445 patients from Germany (<code>PTB-XL</code>,
             <em>N</em> = 21,799) and China (<code>Chapman-Shaoxing</code>,
-            <em>N</em> = 10,646) over six harmonized rhythm and conduction targets
-            (12/12 automated tests passing). Signal harmonization cut input spectral
-            site separability (AUROC 0.9999 → 0.7175) and silent baseline
-            attributions by 33%–51% (<em>p</em><sub>Holm</sub> ≤ .0021), yet deep
-            representations continued to re-encode site signatures
-            (<code>Site_z</code> AUROC = 0.850–0.864) and weight-randomization
-            checks showed why raw wave overlap requires baseline-corrected excess
+            <em>N</em> = 10,646) over six harmonized targets (12/12 automated tests
+            passing). Signal harmonization cut input spectral site separability
+            (AUROC 0.9999 → 0.7175) and silent baseline attributions by 33%–51%
+            (<em>p</em><sub>Holm</sub> ≤ .0021), yet deep representations continued
+            to re-encode site signatures (<code>Site_z</code> AUROC = 0.850–0.864)
+            and weight-randomization checks motivated baseline-corrected excess
             enrichment (ΔWER).
+          </p>
+          <p>
+            I extended this integrity lens to neurotechnology in <em>HearGuard</em>
+            (v1.0.0), a pre-registered <em>in-silico</em> adversarial-robustness audit
+            and runtime guard for EEG neurosteering (18 listeners, 90 folds,
+            CPU-only). At −10 dB PSR, white-box PGD flipped 99.8% of clean-correct
+            decisions versus 14.7% for matched noise (excess 85.1 pp, Holm
+            <em>p</em>&nbsp;=&nbsp;.0003); a 12-feature guard cut attack success to
+            1.64% with −0.03 pp clean selective change, 14.33% abstention, and
+            4.74 ms added latency, while adversarial training and the combined
+            defense failed pre-registered gates. The archive is on Zenodo
+            (<a href="https://doi.org/10.5281/zenodo.25556960" rel="noopener noreferrer" target="_blank">DOI 10.5281/zenodo.25556960</a>).
           </p>
 
           <h2>The questions I want to pursue</h2>
@@ -198,37 +208,42 @@
               data-governance controls, and modest-hardware deployment so care
               remains feasible where compute and specialists are limited.
             </li>
+            <li>
+              <strong>Fail-safe neurotechnology.</strong> How can closed-loop neural
+              interfaces detect corrupted EEG and abstain safely instead of acting on
+              a wrong decision? I want to extend pre-registered threat models and
+              runtime guards beyond auditory attention.
+            </li>
           </ul>
 
           <h2>Why this matters</h2>
           <p>
-            The immediate goal is rigorous, open benchmarks that prevent known
-            methodological traps from masquerading as clinical progress. The
-            longer-term goal is to build evidence and lightweight tools that make
-            trustworthy clinical AI practical in places like Yemen — not by
-            promising autonomous diagnosis, but by giving clinicians, patients, and
-            policymakers inspectable systems. My Policy Lab work on health data
-            governance in Taiz Governorate — examining electronic health record
-            interoperability between rural and urban facilities — reflects that
-            same commitment: reliable models require reliable data institutions.
+            The immediate goal is rigorous benchmarks that keep methodological traps
+            from masquerading as progress. The longer-term goal is evidence and
+            lightweight tools that make trustworthy clinical AI practical in Yemen and
+            beyond — giving clinicians, patients, and policymakers inspectable
+            systems, not autonomous diagnosis. My Policy Lab work on health data
+            governance in Taiz Governorate — examining rural–urban EHR
+            interoperability — reflects that commitment: reliable models require
+            reliable data institutions.
           </p>
 
           <h2>Current work and availability</h2>
           <p>
-            Current work includes the PD voice XAI benchmark manuscript, now
-            submitted to a journal, extending longitudinal validation through an approved
-            investigator account on the LONI/IDA portal for the Parkinson's
-            Progression Markers Initiative (PPMI), and advancing the cross-hospital
-            ECG XAI study from its completed 3-seed pilot into a full multi-cohort
-            benchmark. I am seeking a fully funded postgraduate opportunity to
-            pursue this agenda at the intersection of trustworthy machine learning,
-            clinical validation, and health systems.
+            Current work includes the submitted PD voice XAI manuscript, PPMI
+            longitudinal validation via an approved LONI/IDA account, and the
+            cross-hospital ECG pilot advancing to a multi-cohort benchmark. HearGuard
+            v1.0.0 adds a frozen EEG neurosteering robustness protocol. I seek a
+            fully funded postgraduate position in trustworthy machine learning and
+            health systems.
           </p>
 
           <p>
-            <a class="text-link" href="/research/pd-xai-voice-diagnostics/">Read the PD voice case study →</a>
+            <a class="text-link" href="/research/pd-xai-voice-diagnostics/">PD voice case study →</a>
             &nbsp;·&nbsp;
-            <a class="text-link" href="/cv/Wasim_Hezam_CV.pdf" rel="noopener noreferrer" target="_blank">Download CV →</a>
+            <a class="text-link" href="/research/hearguard/">HearGuard case study →</a>
+            &nbsp;·&nbsp;
+            <a class="text-link" href="/cv/Wasim_Hezam_CV.pdf" rel="noopener noreferrer" target="_blank">CV (PDF) →</a>
           </p>
         </section>
       </div>

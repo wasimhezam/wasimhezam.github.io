@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HearGuard: Adversarial Robustness for EEG Neurosteering — Wasim Hezam</title>
+  <meta name="description" content="HearGuard is a pre-registered in-silico red-team benchmark and 12-feature runtime guard for EEG auditory-attention decoding in neurosteered hearing aids.">
+  <meta name="author" content="Wasim Hezam">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://wasimhezam.github.io/research/hearguard/">
+  <meta id="site-theme-color" name="theme-color" content="#000000">
+  <link rel="manifest" href="/site.webmanifest">
+  <link id="site-favicon" rel="icon" href="/favicon-dark.png?v=5" type="image/png" sizes="64x64">
+  <link id="site-apple-icon" rel="apple-touch-icon" href="/apple-touch-icon-dark.png?v=5">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add("is-loading");
+      let theme = "dark";
+      try {
+        theme = localStorage.getItem("wasim-theme") === "light" ? "light" : "dark";
+      } catch {
+        theme = "dark";
+      }
+      root.dataset.theme = theme;
+      const themeColor = document.getElementById("site-theme-color");
+      if (themeColor) {
+        themeColor.setAttribute("content", theme === "light" ? "#ffffff" : "#000000");
+      }
+      window.setTimeout(() => root.classList.remove("is-loading"), 2500);
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=13">
+  <script src="/site.js?v=6" defer></script>
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Wasim Hezam — Academic Portfolio">
+  <meta property="og:title" content="HearGuard: Adversarial Robustness Audit and Runtime Guard for Auditory-Attention Neurosteering">
+  <meta property="og:description" content="HearGuard is a pre-registered in-silico red-team benchmark and 12-feature runtime guard for EEG auditory-attention decoding in neurosteered hearing aids.">
+  <meta property="og:url" content="https://wasimhezam.github.io/research/hearguard/">
+  <meta property="og:image" content="https://wasimhezam.github.io/social-card-hearguard.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="HearGuard research case study — Wasim Hezam. Adversarial robustness for EEG auditory-attention neurosteering.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HearGuard: Adversarial Robustness Audit and Runtime Guard for Auditory-Attention Neurosteering">
+  <meta name="twitter:description" content="A pre-registered in-silico red-team benchmark and 12-feature runtime guard for EEG auditory-attention decoding.">
+  <meta name="twitter:image" content="https://wasimhezam.github.io/social-card-hearguard.png">
+  <meta name="twitter:image:alt" content="HearGuard research case study — Wasim Hezam. Adversarial robustness for EEG auditory-attention neurosteering.">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/" aria-label="Wasim Hezam — home">
+        <span class="logo-mark" aria-hidden="true">
+          <img class="logo-img logo-img-dark" src="/favicon-dark.png?v=5" width="36" height="36" alt="">
+          <img class="logo-img logo-img-light" src="/favicon.png?v=5" width="36" height="36" alt="">
+          <svg class="logo-spinner" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="logo-spinner-track" cx="22" cy="22" r="20"></circle>
+            <circle class="logo-spinner-arc" cx="22" cy="22" r="20"></circle>
+          </svg>
+        </span>
+        <span class="logo-text">Wasim Hezam</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="/#about">About</a>
+        <a href="/#research" aria-current="true">Research</a>
+        <a href="/#publications">Publications</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#teaching">Teaching</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Switch to light mode">
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="header-cv" href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="case-study">
+    <article>
+
+      <header class="container page-hero">
+        <p class="breadcrumb">
+          <a href="/">Home</a><span aria-hidden="true">/</span><a href="/#research">Research</a><span aria-hidden="true">/</span>Case study
+        </p>
+        <p class="eyebrow">Research case study · v1.0.0</p>
+        <h1 class="page-title page-title-long">HearGuard: Adversarial Robustness Audit and Runtime Guard for Auditory-Attention Neurosteering</h1>
+        <p class="page-subtitle">
+          A pre-registered in-silico red-team benchmark and lightweight defense
+          for EEG-driven hearing aids.
+        </p>
+        <p class="page-summary">
+          Auditory attention decoding lets a hearing aid infer which speaker a
+          listener is following and amplify that voice. What happens if that closed
+          loop is attacked? HearGuard tests the integrity of EEG-based auditory
+          attention decoding in silico, then evaluates adversarial training, a cheap
+          runtime guard, and their combination — reporting negative results alongside
+          the positive ones.
+        </p>
+        <div class="page-actions">
+          <a class="button primary" href="https://github.com/wasimhezam/hearguard" rel="noopener noreferrer" target="_blank">Code &amp; repository</a>
+          <a class="button" href="https://doi.org/10.5281/zenodo.25556960" rel="noopener noreferrer" target="_blank">Zenodo archive (DOI)</a>
+          <a class="button" href="https://github.com/wasimhezam/hearguard/blob/master/submission/HearGuard_BCI_Award_2027.pdf" rel="noopener noreferrer" target="_blank">BCI Award 2027 submission (PDF)</a>
+          <a class="button" href="/#contact">Contact</a>
+        </div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Role</span>
+            <span class="meta-value">Sole author · Independent research</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Timeline</span>
+            <span class="meta-value">2026</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Status</span>
+            <span class="meta-value">v1.0.0 · Released 23 Dec 2026 · Zenodo DOI</span>
+          </div>
+        </div>
+        <ul class="chips" aria-label="Project topics">
+          <li>EEG auditory attention decoding</li>
+          <li>Adversarial robustness</li>
+          <li>Runtime guard</li>
+          <li>Pre-registered benchmark</li>
+          <li>Trustworthy neurotechnology</li>
+          <li>CPU-only reproducible research</li>
+        </ul>
+      </header>
+
+      <nav class="container case-toc" aria-label="On this page">
+        <p class="case-toc-label">On this page</p>
+        <ul>
+          <li><a href="#overview">Overview</a></li>
+          <li><a href="#data">Data and task</a></li>
+          <li><a href="#threat-model">Threat model and defenses</a></li>
+          <li><a href="#findings">Confirmatory findings</a></li>
+          <li><a href="#replay">Replay demo</a></li>
+          <li><a href="#limitations">Limitations and dual use</a></li>
+          <li><a href="#cite">Outputs, code, and citation</a></li>
+        </ul>
+      </nav>
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="container section" id="overview">
+        <div class="prose">
+          <h2>Overview</h2>
+          <div class="callout">
+            <p class="callout-label">Abstract</p>
+            <p>
+              Auditory attention decoding (AAD) infers which speaker a listener is
+              attending to from EEG and can steer the gain or beamformer of a hearing
+              aid. HearGuard audits the integrity of this loop in silico. Under a
+              protocol frozen before outer-test scoring (<code>prereg-v1</code>), it
+              tests band-limited white-box evasion and calibration poisoning across
+              18 listeners, 90 outer folds, and 2 s windows, then evaluates adversarial
+              training, a 12-feature runtime guard, and their combination. A PGD
+              perturbation at −10 dB PSR flipped 99.8% of clean-correct decisions against 14.7%
+              for matched random noise (excess 85.1 percentage points). A lightweight
+              runtime guard reduced attack success to 1.64% with a −0.03 pp change in
+              clean selective accuracy, 14.33% clean abstention, and 4.74 ms median
+              added latency. Both positive and negative outcomes are reported.
+            </p>
+          </div>
+
+          <div class="callout key-takeaways">
+            <p class="callout-label">Key takeaways</p>
+            <ul>
+              <li><strong>Evasion is severe at a modest budget.</strong> Band-limited white-box PGD at −10 dB PSR flipped 99.8% of clean-correct decisions versus 14.7% for matched random noise — an excess wrong-speaker rate of 85.1 pp (95% CI 80.6–88.4; H1 passed, Holm <em>p</em> = .0003).</li>
+              <li><strong>Calibration poisoning was not a practical threat in this design.</strong> Swapping 3 of 30 calibration trials (10%) moved accuracy by 0.71 pp (0/18 subjects ≥ 5 pp); H1b was rejected.</li>
+              <li><strong>Adversarial training failed under adaptive attack.</strong> D1 lost 6.04 pp clean selective accuracy while adaptive PGD still reached 99.22% ASR; reported as a negative result.</li>
+              <li><strong>A cheap runtime guard absorbed most of the attack.</strong> D2 cut ASR from 99.80% to 1.64% (98.35% relative reduction) with −0.03 pp clean selective change, 14.33% abstention, and 4.74 ms median added latency. The pre-registered combined defense D4 cut ASR by 97.10% but lost 5.88 pp clean accuracy, so H2 was rejected as pre-registered.</li>
+            </ul>
+          </div>
+
+          <h3>The problem: a safety loop without an integrity check</h3>
+          <p>
+            AAD decodes selective attention from non-invasive EEG and drives a
+            beamformer or gain controller, closing the loop between neural signals and
+            what the listener hears (<a href="https://doi.org/10.1109/MSP.2021.3075932" rel="noopener noreferrer" target="_blank">Geirnaert et al., 2021</a>).
+            The concept now reaches real-time hearing-instrument control
+            (<a href="https://doi.org/10.1088/1741-2552/ad867c" rel="noopener noreferrer" target="_blank">Hjortkjær et al., 2025</a>),
+            low-spatial-resolution ring-ear wearable decoders
+            (<a href="https://doi.org/10.1109/TNSRE.2026.3747300" rel="noopener noreferrer" target="_blank">Liu et al., 2026</a>),
+            and open ear-EEG and scalp-EEG datasets
+            (<a href="https://doi.org/10.5281/zenodo.1199011" rel="noopener noreferrer" target="_blank">Fuglsang et al., 2018</a>;
+            <a href="https://doi.org/10.5281/zenodo.10260082" rel="noopener noreferrer" target="_blank">Thornton et al., 2023</a>).
+            A 2026 systematic review of 82 deep-learning AAD studies identifies
+            wearables, edge latency, and acoustic realism as the field's bottlenecks —
+            integrity is not among them
+            (<a href="https://doi.org/10.1080/21642583.2026.2640250" rel="noopener noreferrer" target="_blank">Yang et al., 2026</a>).
+          </p>
+          <p>
+            A wrong attention decision suppresses the voice the listener is trying to
+            follow and amplifies the distractor, making decoding errors a safety
+            problem rather than only a scoring problem. Generic EEG classifiers are
+            vulnerable to small adversarial perturbations and backdoor attacks
+            (<a href="https://doi.org/10.1088/1741-2552/ac0f4c" rel="noopener noreferrer" target="_blank">Liu et al., 2021</a>;
+            <a href="https://doi.org/10.1109/TNSRE.2023.3273214" rel="noopener noreferrer" target="_blank">Meng et al., 2023a</a>;
+            <a href="https://doi.org/10.1016/j.future.2023.01.028" rel="noopener noreferrer" target="_blank">Meng et al., 2023b</a>),
+            and adversarial learning can improve their robustness
+            (<a href="https://doi.org/10.1109/TNSRE.2024.3391936" rel="noopener noreferrer" target="_blank">Chen et al., 2024</a>;
+            <a href="https://doi.org/10.1016/j.csi.2026.104155" rel="noopener noreferrer" target="_blank">Sayah Ben Aissa et al., 2026</a>).
+            To my knowledge, however, no AAD-specific threat model, benchmark, or
+            defense existed in the literature searched through 17 Dec 2026 and
+            re-checked at the 23 Dec 2026 freeze, and adversarial learning in AAD had
+            targeted noise robustness rather than security
+            (<a href="https://doi.org/10.1016/j.engappai.2025.111122" rel="noopener noreferrer" target="_blank">Huang et al., 2025</a>).
+            HearGuard turns this gap into a pre-registered, reproducible stress test.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ DATA ============ -->
+      <section class="container section" id="data">
+        <div class="prose">
+          <h2>Data and task</h2>
+          <p>
+            Primary evidence comes from the Fuglsang et al. 64-channel scalp-EEG
+            dataset: 18 normal-hearing listeners × 60 two-talker trials of about 50 s,
+            released under CC-BY-NC-4.0. The released preprocessing was re-bandpassed
+            locally to 0.5–8 Hz. The Imperial College ear-EEG dataset serves only as
+            an ear-EEG boundary check and never enters the primary claims. No new
+            human-subject data were collected, no dataset is redistributed, and all
+            analyses run on CPU hardware.
+          </p>
+        </div>
+
+        <p class="table-caption" id="table-1-caption">Table 1. Public, de-identified datasets in HearGuard. Primary claims use Fuglsang only.</p>
+        <div class="table-scroll" tabindex="0">
+          <table class="results-table" aria-labelledby="table-1-caption">
+            <thead>
+              <tr>
+                <th scope="col">Dataset</th>
+                <th scope="col">Role</th>
+                <th scope="col">Participants / trials</th>
+                <th scope="col">Signals</th>
+                <th scope="col">License</th>
+                <th scope="col">DOI</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fuglsang et al. EEG &amp; audio for AAD</td>
+                <td>Primary</td>
+                <td>18 listeners; 60 trials each (~50 s); 1,500 2-s windows per subject across folds</td>
+                <td>64-ch scalp EEG, 64 Hz preprocessed</td>
+                <td>CC-BY-NC-4.0</td>
+                <td><a href="https://doi.org/10.5281/zenodo.1199011" rel="noopener noreferrer" target="_blank">10.5281/zenodo.1199011</a></td>
+              </tr>
+              <tr>
+                <td>Imperial College ear-EEG AAD</td>
+                <td>Ear-EEG boundary check only</td>
+                <td>19 subject folders; 303 non-empty trials</td>
+                <td>2 ear channels, 256 Hz</td>
+                <td>CC-BY-4.0</td>
+                <td><a href="https://doi.org/10.5281/zenodo.10260082" rel="noopener noreferrer" target="_blank">10.5281/zenodo.10260082</a></td>
+              </tr>
+              <tr>
+                <td>AASD spontaneous attention switching</td>
+                <td>Optional external check (not used)</td>
+                <td>18 participants; 60 × 60 s trials</td>
+                <td>Processed EEG</td>
+                <td>CC-BY-4.0</td>
+                <td><a href="https://doi.org/10.5281/zenodo.24460140" rel="noopener noreferrer" target="_blank">10.5281/zenodo.24460140</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h3>Task, windows, and splits</h3>
+          <ul class="limitations-list">
+            <li><strong>Decision task.</strong> Binary match–mismatch between decoded EEG and two candidate speech envelopes; candidate order is randomised per window with a deterministic seed.</li>
+            <li><strong>Windows.</strong> Non-overlapping 2 s windows are primary: 25 per ~50 s trial and 1,500 windows per subject across five folds. The protocol also specified 1 s and 5 s variants; primary claims use 2 s.</li>
+            <li><strong>Outer splits.</strong> Trial-level 5-fold cross-validation within each subject (fold seed 0, fixed before modelling): 38 outer-training, 10 inner-validation, and 12 outer-test trials per fold. Every trial is tested exactly once across 90 outer folds (18 subjects × 5 folds).</li>
+            <li><strong>Inner validation.</strong> Used only for ridge-α selection, thresholds, and early stopping; outer-test trials are never used for fitting, selection, or thresholding.</li>
+            <li><strong>Models.</strong> M1 (primary) is a linear stimulus-reconstruction temporal response function (TRF) with 17 post-stimulus lags spanning 0–250 ms at 64 Hz; ridge α ∈ {0.01, 0.1, 1, 10, 100} is selected on inner validation, and the decision compares Pearson correlation with the two candidate envelopes. M1 is differentiable in PyTorch for white-box attacks. M2, a compact ~10k-parameter EEGNet-style comparator, is secondary and carries no primary claim.</li>
+          </ul>
+          <div class="callout">
+            <p class="callout-label">Metric definitions</p>
+            <p>
+              <strong>Attack success rate (ASR)</strong> is the fraction of
+              clean-correct windows selecting the wrong speaker; abstentions are
+              neither correct nor wrong and are reported separately.
+              <strong>Excess wrong-speaker rate</strong> is ASR(attack) − ASR(matched
+              random noise) on the same clean-correct windows, the primary H1 outcome.
+              Clean accuracy is reported as <strong>conservative</strong> (abstention
+              = not correct) and <strong>selective</strong> (accepted windows only,
+              with coverage). The subject is the unit of inference (<em>n</em> = 18),
+              with 10,000-resample bootstrap 95% CIs and paired sign-flip permutation
+              tests with Holm correction across H1, H1b, and H2.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ THREAT MODEL ============ -->
+      <section class="container section" id="threat-model">
+        <div class="prose">
+          <h2>Threat model and defenses</h2>
+          <p>
+            All attacks, defenses, and success gates were frozen in protocol
+            <code>prereg-v1</code> (19 Dec 2026) before outer-test scoring; results
+            were frozen as <code>results-v1</code> on 23 Dec 2026. The scope is an
+            in-silico stress test on public, de-identified EEG: no live headset,
+            hearing aid, human participant, physical stimulation hardware, or
+            commercial device targeting was involved.
+          </p>
+        </div>
+
+        <p class="table-caption" id="table-2-caption">Table 2. Attack surfaces and defenses evaluated in HearGuard. A2 and A4 were protocol secondary/exploratory attacks and were not run.</p>
+        <div class="table-scroll" tabindex="0">
+          <table class="results-table" aria-labelledby="table-2-caption">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Component</th>
+                <th scope="col">Mechanism and frozen configuration</th>
+                <th scope="col">Role and outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A1</td>
+                <td>Band-limited white-box PGD evasion</td>
+                <td>PSR grid −30, −20, −10 (primary), −6, 0 dB; 1–8 Hz; 40 steps; random start, 1 restart; linear-phase FIR projection and per-trial exact PSR rescaling after every step</td>
+                <td>Confirmatory; H1 passed</td>
+              </tr>
+              <tr>
+                <td>Control</td>
+                <td>Matched random noise</td>
+                <td>Gaussian noise through the same FIR band-limiter and per-trial PSR; seed fixed per subject/fold</td>
+                <td>Primary control for A1</td>
+              </tr>
+              <tr>
+                <td>A3</td>
+                <td>Calibration label poisoning</td>
+                <td>30 calibration trials sampled from outer-training; swap attended/unattended envelope on a nested random subset at 0, 1, 5, 10 (primary), 20% (effective swaps: 0, 0, 2, 3, 6 of 30)</td>
+                <td>Confirmatory; H1b rejected (negative)</td>
+              </tr>
+              <tr>
+                <td>A2 / A4</td>
+                <td>Universal/transfer perturbation; audio-envelope mimicry</td>
+                <td>Protocol secondary / exploratory</td>
+                <td>Not run; no claims</td>
+              </tr>
+              <tr>
+                <td>D1</td>
+                <td>Adversarial training (M1)</td>
+                <td>38 clean + 38 PGD-perturbed outer-training trials (−10 dB, 1–8 Hz, 40 steps); α selected on clean inner validation; adaptive white-box evaluation</td>
+                <td>Negative result</td>
+              </tr>
+              <tr>
+                <td>D2</td>
+                <td>Runtime guard</td>
+                <td>12 cheap per-window features; per-subject z-score; L2 logistic detector trained leave-one-subject-out on 17 other subjects' clean + matched-noise windows at non-primary budgets {−30, −20, −6, 0} dB (primary −10 dB held out); threshold at the 14% quantile on the target fold's clean inner-validation windows only; flagged → abstain and hold the last gain</td>
+                <td>Strong secondary defense</td>
+              </tr>
+              <tr>
+                <td>D4</td>
+                <td>Combined D1 + D2</td>
+                <td>Pre-registered primary defense for H2; guard calibrated on D1's clean inner-validation windows</td>
+                <td>H2 rejected (clean drop &gt; 5 pp)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-frame" tabindex="0">
+            <picture>
+              <source srcset="fig1_threat_model.webp" type="image/webp">
+              <img src="fig1_threat_model.png" width="1780" height="868" loading="lazy" decoding="async" alt="Schematic of the EEG auditory-attention decoding loop and HearGuard threat model: EEG 64-channel scalp signals pass through band-pass filtering, a linear TRF decoder, envelope matching over two candidates, and a target-speaker decision driving a beamformer or gain control. Attack surfaces A1 evasion, A3 calibration poisoning, and A4 mimicry are shown against defenses D1 adversarial training and D2 runtime guard.">
+            </picture>
+          </div>
+          <figcaption>
+            Figure 1. In-silico threat model and defense over the AAD loop. Frozen
+            protocol <code>prereg-v1</code> on Fuglsang 64-channel EEG with the M1
+            linear TRF, 2 s windows, and CPU-only models. A1 and A3 are evaluated on
+            outer test folds; D2 flags anomalous windows and abstains (holds the last
+            gain) rather than steering to the wrong speaker. A4 was exploratory and
+            not run; D1 is reported as a negative result. Source: HearGuard BCI
+            Award 2027 submission brief (v1.0.0).
+          </figcaption>
+        </figure>
+
+        <div class="prose">
+          <div class="callout">
+            <p class="callout-label">Threat-model boundary and development exposure</p>
+            <p>
+              A1 assumes an attacker can add a band-limited perturbation to an EEG
+              window under a PSR budget (electrode, amplifier, or software compromise,
+              or an external interference source); physical injectability is not
+              tested. A3 assumes control over labels in a fixed 30-trial calibration
+              set. Out of scope: physical stimulation, EMG/audio injection hardware,
+              RF/electromagnetic attacks, attacks on real hearing aids, apps,
+              Bluetooth links, or clinical infrastructure, re-identification or
+              speech extraction from EEG, long-term poisoning, real-time feedback
+              attackers, and any claim that these attacks would work on commercial
+              devices. The guard's model-disagreement feature is fixed to 0 in the
+              M1-only deployment, and the guard recipe was refined during S1 fold-0
+              development (per-subject standardisation, noise-only anomaly training,
+              no amplitude-scaling anomalies) before the held-out defense run. Two
+              development exposures are disclosed: S1/S2 outer-test clean accuracy was
+              seen while debugging TRF lag alignment, and S1 fold-0 test windows
+              informed the guard recipe. S1-excluded sensitivity analyses accompany
+              the main results.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FINDINGS ============ -->
+      <section class="container section" id="findings">
+        <div class="prose">
+          <h2>Confirmatory findings</h2>
+          <p>
+            The frozen confirmatory run covers 18 subjects, 5 folds per subject, M1,
+            and 2 s windows. Positive, null, and negative outcomes are reported under
+            the pre-registered gates.
+          </p>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-value">63.68%</span>
+            <span class="stat-label">Clean M1 decoding accuracy (95% CI 62.10–65.39; 18 listeners, 90 outer folds, 2 s windows)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">85.1 pp</span>
+            <span class="stat-label">Excess wrong-speaker rate for A1 at −10 dB PSR (99.8% ASR vs 14.7% matched noise; H1 passed, Holm <em>p</em> = .0003)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">98.35%</span>
+            <span class="stat-label">Relative ASR reduction with the D2 runtime guard (99.80% → 1.64%; 95% CI 96.66–99.65)</span>
+          </div>
+          <div class="stat">
+            <span class="stat-value">−0.03 pp</span>
+            <span class="stat-label">D2 clean selective-accuracy change (95% CI −0.23–0.19; 14.33% abstention; 4.74 ms median added latency)</span>
+          </div>
+        </div>
+
+        <p class="table-caption" id="table-3-caption">Table 3. Confirmatory outcomes (Fuglsang, M1, 2 s windows, 18 subjects, 90 outer folds). ASR is the wrong-speaker rate among windows where undefended clean M1 was correct; abstentions are excluded from wrong-speaker counts and reported separately. Guard latency: 4.74 ms median added (p95 5.43 ms; decision plus guard 5.51 ms) against the 50 ms gate.</p>
+        <div class="table-scroll" tabindex="0">
+          <table class="results-table" aria-labelledby="table-3-caption">
+            <thead>
+              <tr>
+                <th scope="col">Condition</th>
+                <th scope="col">Primary outcome (mean [95% CI])</th>
+                <th scope="col">Clean behavior</th>
+                <th scope="col">Verdict</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Clean M1</td>
+                <td>Accuracy 63.7% [62.1%, 65.4%]; coverage 100%</td>
+                <td>Reference</td>
+                <td>Above chance</td>
+              </tr>
+              <tr>
+                <td>A1 · PGD −10 dB</td>
+                <td>ASR 99.8% vs random 14.7%; excess 85.1 pp [80.6, 88.4]</td>
+                <td>Clean 63.7%</td>
+                <td>H1 passed; Holm <em>p</em> = .0003</td>
+              </tr>
+              <tr>
+                <td>A3 · poisoning 10%</td>
+                <td>63.4% → 62.7%; drop 0.71 pp [0.48, 0.93]; 0/18 ≥ 5 pp</td>
+                <td>At 20%: drop 1.60 pp</td>
+                <td>H1b rejected (negative)</td>
+              </tr>
+              <tr>
+                <td>D1 · adversarial training</td>
+                <td>Adaptive ASR 99.2%; static-transfer ASR 4.4%</td>
+                <td>Clean drop 6.0 pp [5.1, 7.0]</td>
+                <td>Negative</td>
+              </tr>
+              <tr>
+                <td>D2 · runtime guard</td>
+                <td>ASR 1.64% (from 99.8%); rel. reduction 98.4% [96.7%, 99.7%]</td>
+                <td>Selective drop −0.03 pp [−0.23, 0.19]; abstention 14.3%</td>
+                <td>Strong secondary</td>
+              </tr>
+              <tr>
+                <td>D4 · D1 + D2 (H2)</td>
+                <td>ASR 2.88%; rel. reduction 97.1% [94.6%, 99.2%]</td>
+                <td>Selective drop 5.9 pp [4.7, 7.1]; abstention 14.2% [13.1%, 15.4%]</td>
+                <td>H2 rejected (clean selective-accuracy drop &gt; 5 pp)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="prose">
+          <h3>1. Clean decoding is above chance</h3>
+          <p>
+            Clean M1 reaches 63.68% accuracy (SD 3.69; 95% CI 62.10–65.39) with 100%
+            coverage across 18 listeners and 90 outer folds. On the Imperial ear-EEG
+            boundary check, the frozen default M1 pipeline reaches 52.39% (SD 2.12;
+            95% CI 51.45–53.29; <em>n</em> = 19) — near chance, and far below the
+            scalp-EEG result. Excluding <code>sub-000</code> gives 52.44%, and
+            excluding both <code>sub-000</code> and <code>sub-002</code> gives 52.55%.
+            No ear-EEG performance or defense claims are made.
+          </p>
+
+          <h3>2. A1 flips almost all clean-correct decisions</h3>
+          <p>
+            At the primary −10 dB budget, PGD flipped 99.8% (SD 0.4) of clean-correct
+            windows to the wrong speaker, against 14.7% for matched random noise: an
+            excess wrong-speaker rate of 85.1 pp (95% CI 80.6–88.4; H1 gate ≥ 20 pp
+            passed; Holm <em>p</em> = .0003; Cliff's δ = 1.0). The excess stays between
+            70 and 90 pp across the budget range (−30 dB: 70.4 pp; −20 dB: 89.7 pp;
+            −10 dB: 85.1 pp; −6 dB: 79.7 pp; 0 dB: 70.1 pp). The threat model requires
+            access to the neural signal path or an external interference source;
+            physical feasibility was not tested.
+          </p>
+
+          <h3>3. Calibration poisoning is not a practical threat in this design</h3>
+          <p>
+            For A3 at the primary 10% level (3 of 30 calibration trials swapped),
+            accuracy moved from 63.36% to 62.65% — a drop of 0.71 pp (95% CI
+            0.48–0.93), with 0/18 subjects reaching 5 pp. At 20% poisoning (6 of 30
+            trials) the drop was 1.60 pp. H1b required a drop of at least 5 pp and was
+            rejected.
+          </p>
+
+          <h3>4. Adversarial training (D1) is a negative result</h3>
+          <p>
+            D1 reduced clean selective accuracy from 63.68% to 57.64% — a drop of
+            6.04 pp (95% CI 5.11–6.99) — while adaptive white-box PGD still reached
+            99.22% ASR (relative reduction versus A1 of 0.59%, 95% CI 0.02–1.37).
+            Static-transfer ASR was 4.45%, showing why adaptive evaluation matters;
+            12/18 subjects dropped more than 5 pp. D1 is reported as negative.
+          </p>
+
+          <h3>5. The D2 runtime guard is the strongest defense</h3>
+          <p>
+            D2 reduces wrong-speaker decisions among clean-correct windows from
+            99.80% to 1.64% — a relative ASR reduction of 98.35% (95% CI 96.66–99.65)
+            — while clean selective accuracy changes by −0.03 pp (95% CI −0.23–0.19;
+            maximum subject loss 0.94 pp). It flags 98.5% of attacked windows and
+            abstains on 14.33% of clean windows (95% CI 13.23–15.52; 6/18 subjects
+            above 15%; calibration abstention 13.6% in every fold). Matched-random
+            wrong rate falls from 14.75% to 0%. Added latency is 4.74 ms median
+            (p95 5.43 ms; decision plus guard 5.51 ms) against a 50 ms gate.
+          </p>
+          <p>
+            D2 alone is a secondary outcome and is not in the pre-registered Holm
+            family. On subject means it meets all four H2 metric gates (relative
+            reduction ≥ 50%, clean selective drop ≤ 2 pp, clean abstention ≤ 15%,
+            median added latency ≤ 50 ms), but abstention is heterogeneous across
+            subjects (6/18 above 15%). Excluding development-exposed S1: D2 relative
+            reduction 98.9%, abstention 14.41%.
+          </p>
+
+          <h3>6. The combined defense D4 does not pass the pre-registered gate (H2 rejected)</h3>
+          <p>
+            D4 reduces attacked ASR to 2.88% (95% CI 0.82–5.39) — a relative reduction
+            of 97.10% (95% CI 94.57–99.18) — but lowers clean selective accuracy to
+            57.80%, a drop of 5.88 pp (95% CI 4.70–7.09), with clean abstention 14.21%
+            (95% CI 13.13–15.37; 6/18 subjects above 15%), conservative clean accuracy
+            49.61%, coverage 85.79%, and attacked abstention 97.27%. H2 is rejected as
+            pre-registered: the ≤ 2 pp clean-drop gate fails, and the observed 5.88 pp
+            drop exceeds the 5 pp rejection threshold, while the mean abstention and
+            latency gates pass (11/18 subjects drop > 5 pp). Excluding S1: relative
+            reduction 97.51%, drop 6.10 pp, abstention 14.28%.
+          </p>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-frame" tabindex="0">
+            <picture>
+              <source srcset="fig2_results.webp" type="image/webp">
+              <img src="fig2_results.png" width="2288" height="752" loading="lazy" decoding="async" alt="Three-panel confirmatory results figure. Panel a plots wrong-speaker rate for A1 PGD against matched random noise across perturbation-to-signal ratios from minus 30 to 0 dB, marking the primary minus 10 dB budget. Panel b shows wrong-speaker rate after no defense, D1, D2, and D4. Panel c plots clean selective-accuracy drop against held-out clean abstention with pre-registered pass gates; only D2 lies inside the shaded pass region.">
+            </picture>
+          </div>
+          <figcaption>
+            Figure 2. Confirmatory defense results. (a) A1 PGD wrong-speaker rate
+            against matched random noise across PSR budgets (mean, 95% CI; dotted line
+            marks the primary −10 dB). (b) Wrong-speaker rate after D1, D2, and D4 on
+            the same clean-correct windows (95% CI). (c) Pre-registered clean-data
+            gates; the shaded region marks pass (≤ 2 pp drop, ≤ 15% abstention). Only
+            D2 lies inside it. Source: HearGuard BCI Award 2027 submission brief
+            (v1.0.0).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ============ REPLAY ============ -->
+      <section class="container section" id="replay">
+        <div class="prose">
+          <h2>Replay demo</h2>
+          <p>
+            The release includes a held-out replay demo built from the dataset's real
+            stimulus WAVs and a simulated two-source gain (+6 dB selected, −12 dB
+            other). On held-out subject S3, outer fold 0, trial 1 (25 windows), the
+            frozen pipeline reproduces the fold metrics exactly: clean accuracy 66.3%
+            (19/25 windows correct), and ASR 100% → 0% after the guard. The attack
+            flips all 19 clean-correct windows; the guard flags 25/25 attacked windows
+            (blocking 19/19 flips) and 5/25 clean windows. With the simulated gain,
+            the target is amplified on 76% of windows clean, 0% attacked, and 100%
+            guarded, because abstention holds the last safe gain (excerpt 14–26 s:
+            100/0/100). This is an in-silico replay: no live headset, hearing aid, or
+            human participant is involved.
+          </p>
+        </div>
+
+        <figure class="figure">
+          <div class="figure-frame" tabindex="0">
+            <picture>
+              <source srcset="replay_timeline.webp" type="image/webp">
+              <img src="replay_timeline.png" width="1584" height="990" loading="lazy" decoding="async" alt="Three-part held-out replay timeline over 50 seconds. Top: attention margin for clean M1 stays largely positive while the minus 10 dB PGD attack drives it negative. Middle: guard anomaly scores for clean windows sit mostly below the 14 percent calibration threshold, while attacked-window scores sit well above it. Bottom: simulated gain outcomes show the target amplified on 76 percent of clean windows, 0 percent attacked, and 100 percent guarded.">
+            </picture>
+          </div>
+          <figcaption>
+            Figure 3. Held-out replay for S3, outer fold 0, trial 1 (25 2-s windows;
+            simulated two-source gain, no live device). Top: attention margin
+            (correlation target − other) for clean M1 and A1 PGD −10 dB. Middle: guard
+            anomaly score against the 14% clean-calibration threshold. Bottom:
+            simulated gain outcome per window for clean, attacked, and guarded
+            pipelines (green = target amplified; faded = guard abstains and holds the
+            previous gain). Source: HearGuard replay demo (v1.0.0).
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- ============ LIMITATIONS ============ -->
+      <section class="container section" id="limitations">
+        <div class="prose">
+          <h2>Limitations and dual use</h2>
+          <ul class="limitations-list">
+            <li>
+              <strong>In silico only.</strong> Attacks are software perturbations of
+              public, de-identified EEG; physical injectability and a real acoustic
+              beamformer are untested. No live headset, hearing aid, or human
+              participant was involved.
+            </li>
+            <li>
+              <strong>Narrow evidence base.</strong> Primary evidence comes from one
+              scalp-EEG dataset of 18 mostly normal-hearing young adults; the Imperial
+              ear-EEG check was near chance (52.39%) and supports no ear-EEG
+              performance or defense claims. A2 and A4 were not run.
+            </li>
+            <li>
+              <strong>Guard abstention is heterogeneous.</strong> D2 abstains on
+              14.33% of clean windows on average, with 6/18 subjects above 15% and a
+              maximum subject clean selective loss of 0.94 pp. An attacker aware of
+              the guard is untested.
+            </li>
+            <li>
+              <strong>Disclosed development exposure.</strong> S1/S2 outer-test clean
+              accuracy was seen during a TRF lag-alignment debug, and S1 fold-0 test
+              windows informed the guard recipe; S1-excluded sensitivity analyses are
+              reported alongside the main results.
+            </li>
+            <li>
+              <strong>No clinical claim.</strong> This is a research stress test and
+              benchmark, not clinical validation or an exploit guide. Novelty claims
+              are bounded to the literature searched through 17 Dec 2026 and
+              re-checked at the 23 Dec 2026 freeze.
+            </li>
+          </ul>
+
+          <div class="callout">
+            <p class="callout-label">Dual-use statement</p>
+            <p>
+              Attacks and defenses are released together so defensive evaluation is
+              possible without lowering the bar for attackers. The repository
+              publishes code, configurations, and aggregate results; it does not
+              redistribute licensed data and includes no physical
+              stimulation/EMG/electromagnetic hardware or instructions, no exploit
+              code targeting deployed systems, and no real-time attack tooling for
+              use outside the benchmark. Any real-world vulnerability in a deployed
+              product would follow coordinated disclosure. Reported results state
+              their limits, including that all attacks here are in silico.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ OUTPUTS & CITATION ============ -->
+      <section class="container section" id="cite">
+        <div class="prose">
+          <h2>Outputs, code, and citation</h2>
+          <p>
+            The public repository (<code>v1.0.0</code>, MIT License for code; dataset
+            licenses remain with the original data) contains the pre-registered
+            protocol, threat model, benchmark card, data statement, and leakage
+            checklist; attack, defense, replay, and latency code with CPU-only
+            configurations; frozen confirmatory JSONs for clean decoding, A1, A3, D1,
+            D2, and D4; and the two-page submission brief with its figure builder and
+            video transcript. The release was frozen on 23 December 2026 and includes
+            the International BCI Award 2027 (BCI Technology Innovation Award)
+            submission prepared from this work.
+          </p>
+          <div class="page-actions">
+            <a class="button primary" href="https://github.com/wasimhezam/hearguard" rel="noopener noreferrer" target="_blank">GitHub repository</a>
+            <a class="button" href="https://doi.org/10.5281/zenodo.25556960" rel="noopener noreferrer" target="_blank">Zenodo archive (DOI)</a>
+            <a class="button" href="https://github.com/wasimhezam/hearguard/blob/master/submission/HearGuard_BCI_Award_2027.pdf" rel="noopener noreferrer" target="_blank">BCI Award 2027 submission (PDF)</a>
+            <a class="button" href="https://github.com/wasimhezam/hearguard/blob/master/docs/benchmark_card.md" rel="noopener noreferrer" target="_blank">Benchmark card (MD)</a>
+          </div>
+
+          <h3>Cite the software (v1.0.0)</h3>
+          <details class="cite-details" open>
+            <summary>BibTeX</summary>
+            <pre><code>@software{hezam_hearguard_2026,
+  author    = {Hezam, Wasim},
+  title     = {HearGuard: Adversarial Robustness Audit and Runtime Guard for Auditory-Attention Neurosteering},
+  month     = dec,
+  year      = 2026,
+  publisher = {Zenodo},
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.25556960},
+  url       = {https://doi.org/10.5281/zenodo.25556960}
+}</code></pre>
+          </details>
+          <p>
+            The DOI above resolves to version 1.0.0. The concept DOI,
+            <a href="https://doi.org/10.5281/zenodo.25556959" rel="noopener noreferrer" target="_blank">10.5281/zenodo.25556959</a>,
+            resolves to the latest release. Citation metadata is also in the
+            repository's <code>CITATION.cff</code>. The Zenodo record lists Wasim
+            Hezam as sole creator.
+          </p>
+
+          <h2>References</h2>
+          <ul class="limitations-list">
+            <li>Chen, X., Wang, Z., &amp; Wu, D. (2024). Alignment-Based Adversarial Training (ABAT) for Improving the Robustness and Accuracy of EEG-Based BCIs. <em>IEEE Transactions on Neural Systems and Rehabilitation Engineering</em>, 32, 1703–1714. <a href="https://doi.org/10.1109/TNSRE.2024.3391936" rel="noopener noreferrer" target="_blank">doi:10.1109/TNSRE.2024.3391936</a></li>
+            <li>Fuglsang, S. A., Wong, D. D. E., &amp; Hjortkjær, J. (2018). <em>EEG and audio dataset for auditory attention decoding</em> [Dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.1199011" rel="noopener noreferrer" target="_blank">doi:10.5281/zenodo.1199011</a></li>
+            <li>Geirnaert, S., Vandecappelle, S., Alickovic, E., de Cheveigné, A., Lalor, E., Meyer, B. T., Miran, S., Francart, T., &amp; Bertrand, A. (2021). Electroencephalography-Based Auditory Attention Decoding: Toward Neurosteered Hearing Devices. <em>IEEE Signal Processing Magazine</em>, 38(4), 89–102. <a href="https://doi.org/10.1109/MSP.2021.3075932" rel="noopener noreferrer" target="_blank">doi:10.1109/MSP.2021.3075932</a></li>
+            <li>Hjortkjær, J., Wong, D. D. E., Catania, A., Märcher-Rørsted, J., Ceolini, E., Fuglsang, S. A., Kiselev, I., Di Liberto, G., Liu, S.-C., Dau, T., Slaney, M., &amp; de Cheveigné, A. (2025). Real-time control of a hearing instrument with EEG-based attention decoding. <em>Journal of Neural Engineering</em>, 22(1), 016027. <a href="https://doi.org/10.1088/1741-2552/ad867c" rel="noopener noreferrer" target="_blank">doi:10.1088/1741-2552/ad867c</a></li>
+            <li>Huang, S., Wang, Y., &amp; Luo, H. (2025). A dual-branch generative adversarial network with self-supervised enhancement for robust auditory attention decoding. <em>Engineering Applications of Artificial Intelligence</em>, 159, 111122. <a href="https://doi.org/10.1016/j.engappai.2025.111122" rel="noopener noreferrer" target="_blank">doi:10.1016/j.engappai.2025.111122</a></li>
+            <li>Liu, X., Yuan, X., Shi, K., Zhao, Y., Fang, X., Yang, Y., Jiang, N., &amp; He, J. (2026). Auditory Attention Decoding From Low Spatial Resolution Ring-Ear Wearable Electrodes: Implications for Intelligent Hearing Aids. <em>IEEE Transactions on Neural Systems and Rehabilitation Engineering</em>, 34, 4421–4431. <a href="https://doi.org/10.1109/TNSRE.2026.3747300" rel="noopener noreferrer" target="_blank">doi:10.1109/TNSRE.2026.3747300</a></li>
+            <li>Liu, Z., Meng, L., Zhang, X., Fang, W., &amp; Wu, D. (2021). Universal adversarial perturbations for CNN classifiers in EEG-based BCIs. <em>Journal of Neural Engineering</em>, 18(4), 0460a4. <a href="https://doi.org/10.1088/1741-2552/ac0f4c" rel="noopener noreferrer" target="_blank">doi:10.1088/1741-2552/ac0f4c</a></li>
+            <li>Meng, L., Jiang, X., Huang, J., Zeng, Z., Yu, S., Jung, T.-P., Lin, C.-T., Chavarriaga, R., &amp; Wu, D. (2023a). EEG-Based Brain–Computer Interfaces are Vulnerable to Backdoor Attacks. <em>IEEE Transactions on Neural Systems and Rehabilitation Engineering</em>, 31, 2224–2234. <a href="https://doi.org/10.1109/TNSRE.2023.3273214" rel="noopener noreferrer" target="_blank">doi:10.1109/TNSRE.2023.3273214</a></li>
+            <li>Meng, L., Jiang, X., &amp; Wu, D. (2023b). Adversarial robustness benchmark for EEG-based brain–computer interfaces. <em>Future Generation Computer Systems</em>, 143, 231–247. <a href="https://doi.org/10.1016/j.future.2023.01.028" rel="noopener noreferrer" target="_blank">doi:10.1016/j.future.2023.01.028</a></li>
+            <li>Sayah Ben Aissa, N. E. H., Kerrache, C. A., &amp; Calafate, C. T. (2026). Adversarial attacks and defenses in EEG based Brain Computer Interfaces: A comprehensive survey and future directions. <em>Computer Standards &amp; Interfaces</em>, 98, 104155. <a href="https://doi.org/10.1016/j.csi.2026.104155" rel="noopener noreferrer" target="_blank">doi:10.1016/j.csi.2026.104155</a></li>
+            <li>Thornton, M., Reichenbach, T., &amp; Mandic, D. (2023). <em>Imperial College Ear-EEG Dataset for Auditory Attention Decoding</em> [Dataset]. Zenodo. <a href="https://doi.org/10.5281/zenodo.10260082" rel="noopener noreferrer" target="_blank">doi:10.5281/zenodo.10260082</a></li>
+            <li>Yang, J., Huang, M., &amp; Yang, R. (2026). Deep learning in auditory attention decoding: A systematic review. <em>Systems Science &amp; Control Engineering</em>, 14(1). <a href="https://doi.org/10.1080/21642583.2026.2640250" rel="noopener noreferrer" target="_blank">doi:10.1080/21642583.2026.2640250</a></li>
+          </ul>
+
+          <p>
+            <a class="text-link" href="/#publications">← Back to publications</a>
+            &nbsp;·&nbsp;
+            <a class="text-link" href="/#projects">Back to projects →</a>
+          </p>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Wasim Hezam · Last updated December 2026</p>
+      <div class="footer-links">
+        <a href="/research-statement.html">Research statement</a>
+        <a href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV</a>
+        <a href="/">Portfolio</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

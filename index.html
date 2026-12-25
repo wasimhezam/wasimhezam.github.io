@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wasim Hezam — Assistant Lecturer in Computer Science &amp; AI</title>
-  <meta name="description" content="Wasim Hezam — Assistant Lecturer in Computer Science &amp; AI at Taiz University. Research on explainable AI, leakage-free clinical ML, and health data governance.">
+  <meta name="description" content="Wasim Hezam — Assistant Lecturer in Computer Science &amp; AI at Taiz University. Research on explainable AI, leakage-free clinical ML, EEG neurosteering robustness, and health data governance.">
   <meta name="author" content="Wasim Hezam">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://wasimhezam.github.io/">
@@ -30,14 +30,14 @@
       window.setTimeout(() => root.classList.remove("is-loading"), 2500);
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=12">
+  <link rel="stylesheet" href="/style.css?v=13">
   <script src="/site.js?v=6" defer></script>
 
   <!-- Open Graph / social preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Wasim Hezam — Academic Portfolio">
   <meta property="og:title" content="Wasim Hezam — Assistant Lecturer in Computer Science &amp; AI">
-  <meta property="og:description" content="Explainable AI, leakage-free clinical machine learning, and health data governance. Open to funded postgraduate opportunities.">
+  <meta property="og:description" content="Explainable AI, leakage-free clinical machine learning, EEG neurosteering robustness, and health data governance. Open to funded postgraduate opportunities.">
   <meta property="og:url" content="https://wasimhezam.github.io/">
   <meta property="og:image" content="https://wasimhezam.github.io/social-card-dark.png">
   <meta property="og:image:type" content="image/png">
@@ -47,7 +47,7 @@
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Wasim Hezam — Assistant Lecturer in Computer Science &amp; AI">
-  <meta name="twitter:description" content="Explainable AI, leakage-free clinical machine learning, and health data governance. Open to funded postgraduate opportunities.">
+  <meta name="twitter:description" content="Explainable AI, leakage-free clinical machine learning, EEG neurosteering robustness, and health data governance. Open to funded postgraduate opportunities.">
   <meta name="twitter:image" content="https://wasimhezam.github.io/social-card-dark.png">
   <meta name="twitter:image:alt" content="Wasim Hezam — Assistant Lecturer in Computer Science and AI, Taiz University. Open to funded postgraduate opportunities.">
 
@@ -61,7 +61,7 @@
     "url": "https://wasimhezam.github.io/",
     "image": "https://wasimhezam.github.io/headshot.jpg",
     "jobTitle": "Assistant Lecturer in Computer Science & AI",
-    "description": "Computer Science researcher and Assistant Lecturer at Taiz University working on explainable AI, leakage-free clinical machine learning, voice biomarkers, and health data governance.",
+    "description": "Computer Science researcher and Assistant Lecturer at Taiz University working on explainable AI, leakage-free clinical machine learning, voice biomarkers, EEG neurosteering robustness, and health data governance.",
     "email": "wasimhezam@gmail.com",
     "address": {
       "@type": "PostalAddress",
@@ -87,6 +87,9 @@
       "Clinical machine learning",
       "Voice biomarkers",
       "12-lead ECG deep learning",
+      "EEG auditory attention decoding",
+      "Adversarial robustness",
+      "Brain-computer interfaces",
       "Parkinson's disease",
       "Leakage-free evaluation",
       "Cross-hospital domain generalization",
@@ -94,6 +97,7 @@
       "Software architecture"
     ],
     "sameAs": [
+      "https://orcid.org/0009-0000-4477-4487",
       "https://github.com/wasimhezam",
       "https://www.linkedin.com/in/wasimhezam"
     ]
@@ -162,6 +166,7 @@
         <ul class="quick-links" aria-label="Profiles and documents">
           <li><a href="https://github.com/wasimhezam" rel="me noopener noreferrer" target="_blank">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/wasimhezam" rel="me noopener noreferrer" target="_blank">LinkedIn</a></li>
+          <li><a href="https://orcid.org/0009-0000-4477-4487" rel="me noopener noreferrer" target="_blank">ORCID</a></li>
           <li><a href="mailto:wasimhezam@gmail.com">Email</a></li>
           <li><a href="/research-statement.html">Research statement</a></li>
         </ul>
@@ -196,9 +201,16 @@
         teach undergraduate laboratories and have authored a departmental proposal
         to modernize the Computer Science curriculum.
       </p>
+      <p>
+        More recently, I have studied the security of EEG-based auditory-attention
+        decoding in neurosteered hearing aids, releasing the pre-registered
+        <em>HearGuard</em> benchmark and runtime guard (v1.0.0) with a Zenodo DOI
+        archive and public code.
+      </p>
       <ul class="chips" aria-label="Research interests">
         <li>Explainable &amp; Trustworthy AI (SHAP, LIME)</li>
         <li>Clinical &amp; Biomedical Signal ML</li>
+        <li>Adversarial Robustness &amp; EEG Neurotech</li>
         <li>AI System Design &amp; Software Architecture</li>
         <li>Data Governance &amp; Healthcare Interoperability</li>
         <li>Leakage-Free Evaluation</li>
@@ -210,6 +222,18 @@
     <section id="updates" class="container section">
       <h2>Updates</h2>
       <ul class="simple-list">
+        <li>
+          <span class="list-date">2026</span>
+          <div>
+            <strong>Released HearGuard v1.0.0, an open benchmark and runtime guard for EEG auditory-attention neurosteering.</strong>
+            Under a pre-registered protocol (18 listeners, 90 outer folds), a white-box
+            PGD perturbation at −10 dB PSR flipped 99.8% of clean-correct decisions, while
+            a 12-feature runtime guard cut attack success to 1.64% with −0.03 pp clean
+            selective-accuracy change and 4.74 ms median added latency.
+            <a class="text-link" href="https://doi.org/10.5281/zenodo.25556960" rel="noopener noreferrer" target="_blank">Zenodo DOI: 10.5281/zenodo.25556960</a>
+            <a class="text-link" href="/research/hearguard/">Read the case study →</a>
+          </div>
+        </li>
         <li>
           <span class="list-date">2026</span>
           <div>
@@ -253,16 +277,26 @@
         patient recordings from Germany and China, testing whether deep cardiac
         classifiers rely on true waveform morphology or hospital shortcuts.
       </p>
+      <p>
+        I released <em>HearGuard</em> v1.0.0 to ask a related integrity question for
+        neurotechnology: can EEG-based auditory-attention decoding in a
+        neurosteered hearing aid remain trustworthy under adversarial pressure?
+        Under a pre-registered protocol, a PGD perturbation at −10 dB PSR flipped 99.8% of
+        clean-correct decisions, whereas a 12-feature runtime guard reduced attack
+        success to 1.64% with 4.74 ms median added latency on CPU hardware.
+      </p>
       <ul class="vision-list">
         <li><strong>Evaluation that reflects deployment.</strong> Subject-isolated validation, leakage audits, calibration (ECE), and participant-level reporting across retrospective and cross-hospital cohorts.</li>
         <li><strong>Explanations that survive scrutiny.</strong> Multi-seed stability, multi-metric faithfulness, Adebayo randomization sanity checks, and grouped attributions for collinear biomarkers.</li>
         <li><strong>Systems that can be trusted in low-resource care.</strong> Privacy-preserving, auditable pipelines that respect data governance and can run on modest hardware.</li>
+        <li><strong>Neurotechnology that can fail safe.</strong> Pre-registered threat models, robust evaluation, and lightweight runtime safeguards that abstain rather than steer when an EEG decoder is under attack.</li>
       </ul>
       <p>
         In funded postgraduate research, I want to extend this agenda from retrospective benchmarks to
         longitudinal and prospective clinical data, including the Parkinson's
-        Progression Markers Initiative (PPMI) and multi-center ECG cohorts, and to
-        build evaluation methods that generalize across cohorts and care settings.
+        Progression Markers Initiative (PPMI), multi-center ECG cohorts, and
+        EEG-based neurosteering, and to build evaluation methods that generalize
+        across cohorts and care settings.
         <a class="text-link" href="/research-statement.html">Read the full research statement →</a>
       </p>
     </section>
@@ -272,8 +306,8 @@
       <h2>Research</h2>
       <p class="section-intro">
         My research combines explainable machine learning with biomedical signal
-        processing, with an emphasis on leakage-free evaluation and clinically
-        trustworthy models for resource-limited settings.
+        processing and trustworthy system design, with an emphasis on leakage-free
+        evaluation and clinically trustworthy models for resource-limited settings.
       </p>
       <div class="grid">
         <article class="card">
@@ -293,7 +327,9 @@
             I study voice-based Parkinson's diagnostics on the Oxford and Sakar UCI
             cohorts and bidirectional cross-hospital 12-lead ECG classification
             across Germany's PTB-XL and China's Chapman-Shaoxing, auditing domain
-            shift, calibration drift, and shortcut reliance.
+            shift, calibration drift, and shortcut reliance. I also built HearGuard,
+            a pre-registered in-silico adversarial-robustness audit and runtime guard
+            for EEG-based auditory-attention decoding in neurosteered hearing aids.
           </p>
         </article>
         <article class="card">
@@ -302,7 +338,9 @@
           <p>
             I design modular, reproducible machine-learning pipelines and secure,
             reliable software architectures, aiming to bridge algorithmic theory and
-            dependable clinical utility in resource-constrained environments.
+            dependable clinical utility in resource-constrained environments. This
+            includes adversarial robustness audits and lightweight runtime safeguards
+            that can run on CPU hardware, as in HearGuard.
           </p>
         </article>
         <article class="card">
@@ -322,8 +360,8 @@
     <section id="publications" class="container section">
       <h2>Publications</h2>
       <p class="section-intro">
-        Submitted manuscripts are listed below. Peer-reviewed journal
-        articles will be added here as they are accepted.
+        Submitted manuscripts and citable research software are listed below.
+        Peer-reviewed journal articles will be added here as they are accepted.
       </p>
 
       <h3 class="pub-group-title">Submitted</h3>
@@ -345,12 +383,61 @@
           </p>
         </li>
       </ol>
+
+      <h3 class="pub-group-title">Research software</h3>
+      <ol class="pub-list">
+        <li>
+          <p class="pub-authors">W. Hezam</p>
+          <p class="pub-title">
+            HearGuard: Adversarial Robustness Audit and Runtime Guard for
+            Auditory-Attention Neurosteering
+          </p>
+          <p class="pub-venue">Software v1.0.0 · Zenodo · 2026 · DOI 10.5281/zenodo.25556960</p>
+          <p class="pub-links">
+            <span class="status-pill">v1.0.0 · Zenodo</span>
+            <a href="/research/hearguard/">Case study &amp; results</a>
+            <a href="https://doi.org/10.5281/zenodo.25556960" rel="noopener noreferrer" target="_blank">DOI</a>
+            <a href="https://github.com/wasimhezam/hearguard" rel="noopener noreferrer" target="_blank">Code</a>
+            <a href="https://github.com/wasimhezam/hearguard/blob/master/submission/HearGuard_BCI_Award_2027.pdf" rel="noopener noreferrer" target="_blank">BCI Award 2027 submission (PDF)</a>
+          </p>
+        </li>
+        <li>
+          <p class="pub-authors">W. Hezam</p>
+          <p class="pub-title">
+            pd_xai_voice_diagnostics: Leakage-Free, Collinearity-Aware XAI Benchmark
+            for Parkinson's Voice Diagnostics
+          </p>
+          <p class="pub-venue">Software v1.1.0 · GitHub · 2026 · MIT License</p>
+          <p class="pub-links">
+            <span class="status-pill">v1.1.0</span>
+            <a href="/research/pd-xai-voice-diagnostics/">Case study &amp; results</a>
+            <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics" rel="noopener noreferrer" target="_blank">Code</a>
+            <a href="https://github.com/wasimhezam/pd_xai_voice_diagnostics/blob/main/docs/TECHNICAL_REPORT.pdf" rel="noopener noreferrer" target="_blank">Technical report (PDF)</a>
+          </p>
+        </li>
+      </ol>
     </section>
 
     <!-- ============ PROJECTS ============ -->
     <section id="projects" class="container section">
       <h2>Projects</h2>
       <div class="grid">
+        <article class="card">
+          <p class="card-kicker">Research software · v1.0.0 · Zenodo DOI</p>
+          <h3>HearGuard</h3>
+          <p>
+            A pre-registered in-silico adversarial-robustness audit and 12-feature
+            runtime guard for EEG auditory-attention decoding in neurosteered hearing
+            aids. A PGD attack at −10 dB PSR flipped 99.8% of clean-correct decisions; the
+            guard cut attack success to 1.64% with −0.03 pp clean selective change,
+            14.33% abstention, and 4.74 ms median added latency.
+          </p>
+          <div class="card-links">
+            <a href="/research/hearguard/">Read case study →</a>
+            <a href="https://doi.org/10.5281/zenodo.25556960" rel="noopener noreferrer" target="_blank">Zenodo DOI →</a>
+            <a href="https://github.com/wasimhezam/hearguard" rel="noopener noreferrer" target="_blank">Code →</a>
+          </div>
+        </article>
         <article class="card">
           <p class="card-kicker">Research code · v1.1.0</p>
           <h3>pd_xai_voice_diagnostics</h3>
@@ -465,6 +552,17 @@
               <li>Engineered an end-to-end clinical machine learning framework comparing linear, ensemble, kernel, and neural classifiers on sustained-phonation acoustic biomarkers.</li>
               <li>Audited data-leakage risks and acoustic biomarker stability, implementing strict subject-isolated evaluation to distinguish genuine vocal pathology markers from preprocessing artifacts.</li>
               <li>Integrated SHAP and LIME audits (K = 5 seeds), multi-metric AOPC faithfulness, Adebayo sanity checks, gender ablation, and bidirectional cross-cohort transfer in <em>pd_xai_voice_diagnostics</em> (v1.1.0).</li>
+            </ul>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <p class="timeline-date">2026</p>
+          <div>
+            <h3>Independent Researcher — HearGuard: Adversarial Robustness for EEG Neurosteering</h3>
+            <p class="timeline-org">Independent Research · Sole author · v1.0.0</p>
+            <ul class="timeline-list">
+              <li>Designed and released a pre-registered in-silico threat model, open benchmark, and lightweight runtime guard for EEG-based auditory-attention decoding (18 listeners, 90 outer folds, CPU-only).</li>
+              <li>At −10 dB PSR, white-box PGD flipped 99.8% of clean-correct decisions versus 14.7% matched noise (excess 85.1 pp, Holm <em>p</em> = .0003); a 12-feature guard reduced ASR to 1.64% with −0.03 pp clean selective change, 14.33% abstention, and 4.74 ms median added latency. Archived on Zenodo (DOI 10.5281/zenodo.25556960).</li>
             </ul>
           </div>
         </article>
@@ -727,13 +825,15 @@
           clinical machine learning. For supervisory enquiries, start with my
           <a href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV (PDF)</a>,
           <a href="/research-statement.html">research statement</a>, and
-          <a href="/research/pd-xai-voice-diagnostics/">Parkinson's voice XAI case study</a>;
+          <a href="/research/pd-xai-voice-diagnostics/">Parkinson's voice XAI</a> and
+          <a href="/research/hearguard/">HearGuard</a> case studies;
           full application materials, transcripts, and references are available on request.
         </p>
       </div>
       <ul class="contact-links">
         <li><a href="mailto:wasimhezam@gmail.com">wasimhezam@gmail.com</a></li>
         <li><a href="https://github.com/wasimhezam" rel="me noopener noreferrer" target="_blank">GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0000-4477-4487" rel="me noopener noreferrer" target="_blank">ORCID</a></li>
         <li><a href="https://www.linkedin.com/in/wasimhezam" rel="me noopener noreferrer" target="_blank">LinkedIn</a></li>
         <li><a href="/cv/Wasim_Hezam_CV.pdf" type="application/pdf" rel="noopener noreferrer" target="_blank">CV (PDF)</a></li>
         <li><a href="/research-statement.html">Research statement</a></li>

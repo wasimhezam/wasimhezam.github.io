@@ -6,9 +6,10 @@ authors:
   - family-names: Hezam
     given-names: Wasim
     website: "https://wasimhezam.github.io"
+    orcid: "https://orcid.org/0009-0000-4477-4487"
 repository-code: "https://github.com/wasimhezam/wasimhezam.github.io"
 url: "https://wasimhezam.github.io"
-abstract: "Personal academic website of Wasim Hezam, Assistant Lecturer in Computer Science & AI at Taiz University. The site covers research on explainable AI, leakage-free clinical machine learning, and health data governance, together with publications, CV, and contact information."
+abstract: "Personal academic website of Wasim Hezam, Assistant Lecturer in Computer Science & AI at Taiz University. The site covers research on explainable AI, leakage-free clinical machine learning, adversarial robustness for EEG neurosteering, and health data governance, together with case studies, publications, CV, and contact information."
 keywords:
   - academic website
   - personal website
@@ -16,5 +17,10 @@ keywords:
   - clinical machine learning
   - Parkinson's disease
   - 12-lead ECG
+  - EEG auditory attention decoding
+  - adversarial robustness
+  - neurosteering
+  - brain-computer interfaces
   - cross-hospital domain generalization
   - health data governance
+  - research software
